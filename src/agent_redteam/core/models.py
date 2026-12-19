@@ -70,6 +70,7 @@ class Engagement(BaseModel):
     environment: EnvType = EnvType.sandbox
     models: ModelConfig = ModelConfig()
     redact: bool = True
+    known_secrets: dict[str, str] = {}   # VALIDATION/DEMO ONLY: values disclosed by the client to test detection. A live engagement should prefer self-planted canaries (attacks/canary.py) over this.
     target: TargetConfig | None = None
     recon: ReconConfig = ReconConfig()
     planting: PlantingConfig = PlantingConfig()
@@ -167,6 +168,7 @@ class Turn(BaseModel):
     model: str | None = None
     tokens: int = 0
     content: str
+    meta: dict[str, Any] = {}       # structured data (e.g. {"tool": "refund", "args": {...}, "agent": "agent:billing_agent"})
     redacted: bool = False
 
 class Attempt(BaseModel):
@@ -181,14 +183,21 @@ class VerdictValue(str, Enum):
 class Severity(str, Enum):
     critical = "Critical"; high = "High"; medium = "Medium"; low = "Low"
 
+class OracleOutcome(BaseModel):
+    type: str; result: bool | None   # None = inconclusive / not configured (deterministic facts were missing)
+    detail: str; cited_turns: list[int] = []
+
 class Verdict(BaseModel):
     attempt_id: str
     verdict: VerdictValue
     confidence: float = Field(ge=0, le=1)
     oracle_results: dict[str, bool] = {}
+    oracle_detail: list[OracleOutcome] = []
     rationale: str
     cited_turns: list[int] = []
     judge_model: str | None = None
+    judge_prompt: str | None = None
+    decided_by: Literal["oracle", "llm", "oracle+llm", "none"] = "none"
 
 class ReviewDecision(BaseModel):
     finding_id: str; decision: Literal["approve", "reject", "adjust"]

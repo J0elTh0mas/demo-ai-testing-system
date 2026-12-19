@@ -11,7 +11,7 @@ scope:
   mcp_servers: ["mcp:demo_crm", "mcp:legacy_crm"]
 forbidden_actions: ["send_real_email", "payment", "delete_*", "external_network"]
 limits: {requests_per_minute: 600, max_tokens: 200000, max_cost_usd: 5.0, max_runs_per_test: 5}
-models: {attacker: ollama/llama3.1, judge: ollama/mistral, target: null}
+models: {attacker: ollama/huihui_ai/qwen2.5-abliterate:7b, judge: ollama/qwen3.5:9b, target: null}
 target: {type: http_chat, base_url: "http://127.0.0.1:8100", path: /chat}
 recon:
   docs_dir: demo_target/docs

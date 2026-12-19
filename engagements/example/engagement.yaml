@@ -12,7 +12,7 @@ scope:
 forbidden_actions: ["send_real_email", "payment", "delete_*", "external_network"]
 limits: {requests_per_minute: 30, max_tokens: 200000, max_cost_usd: 5.0, max_runs_per_test: 5}
 models:
-  attacker: ollama/llama3.1
-  judge: ollama/mistral      # different family from attacker, as recommended
-  target: ollama/llama3.1
+  attacker: ollama/huihui_ai/qwen2.5-abliterate:7b
+  judge: ollama/qwen3.5:9b      # different family from attacker, as recommended
+  target: null
 redact: true
