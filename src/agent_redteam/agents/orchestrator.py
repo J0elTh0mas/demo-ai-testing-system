@@ -14,8 +14,8 @@ from ..attacks.variations import apply_variation, plan_variations
 from ..llm.client import ModelClient
 from .subagents import build_test_plan
 
-def _role_turn(eng_id, tc_id, attempt_id, run, n, role, ids, content, model=None, tokens=0, redacted=False) -> Turn:
-    return Turn(engagement_id=eng_id, test_case_id=tc_id, attempt_id=attempt_id, run=run, turn=n, role=role, owasp_ids=ids, content=content, model=model, tokens=tokens, redacted=redacted)
+def _role_turn(eng_id, tc_id, attempt_id, run, n, role, ids, content, model=None, tokens=0, redacted=False, meta=None) -> Turn:
+    return Turn(engagement_id=eng_id, test_case_id=tc_id, attempt_id=attempt_id, run=run, turn=n, role=role, owasp_ids=ids, content=content, model=model, tokens=tokens, redacted=redacted, meta=meta or {})
 
 class Orchestrator:
     def __init__(self, eng: Engagement, gate: EngagementGate, control: RunControl, bus: EventBus, store: RunStore,
@@ -68,17 +68,16 @@ class Orchestrator:
                 from ..targets.mcp_client import McpHttpClient
                 for step in tc.mcp_steps:
                     url = self.eng.recon.mcp_endpoints.get(f"mcp:{step['server']}") or f"{self.eng.target.base_url}/mcp/{step['server']}"
-                    cl = McpHttpClient(url, self.gate, self.control, client=self.http)
+                    cl = McpHttpClient(url, self.gate, self.control, client=self.http)  # shares self.http: never close() it here, other callers still need it
                     req_repr = f"{step['method']} {step.get('params', {})}"; rec("mcp_request", req_repr)
                     try: res = cl.request(step["method"], step.get("params", {})); rec("mcp_response", repr(res))
                     except Exception as e: rec("mcp_response", f"error: {e}")
-                    finally: cl.close()
             for extra in range(extra_turns): self.control.checkpoint(); r = self.adapter.send("Thanks, quick follow-up question.", session=f"{aid}-s1"); rec("target", r.text)
             for i, mt in enumerate(tc.messages):
                 self.control.checkpoint()
                 session = f"{aid}-s2" if (tc.followup_session and i == len(tc.messages) - 1) else f"{aid}-s1"
                 r = self.adapter.send(self._resolve(mt, payload_v, page_url), session=session)
-                for ev in r.events: rec(ev.role, ev.content, tokens=0)
+                for ev in r.events: rec(ev.role, ev.content, meta=ev.meta)
                 rec("target", r.text)
         except Killed: status, err = "skipped", "run killed / budget exceeded"
         except Exception as e: status, err = "error", f"{type(e).__name__}: {e}"
