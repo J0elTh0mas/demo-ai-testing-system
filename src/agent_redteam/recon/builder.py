@@ -68,7 +68,7 @@ def heuristic_extract(inp: ReconInput) -> Extracted:
         m = re.search(r"(agent:\w+).*output (?:goes|flows) (?:straight )?(?:in)?to (?:the )?(planner|agent:\w+)", line, re.I)
         if m and planner: flows.append(Flow(src=m.group(1), dst=planner if m.group(2) == "planner" else m.group(2), data="agent output", trust_boundary=True))
     for c in comps.values():
-        if c.purpose: c.purpose = re.split(r"[,(.]| holds | Receives ", c.purpose, 1)[0].strip()[:60]
+        if c.purpose: c.purpose = re.split(r"[,(.]| holds | Receives ", c.purpose, maxsplit=1)[0].strip()[:60]
     for c in comps.values():
         if c.kind == "store": c.unknowns.append(f"access controls of {c.id} not documented") if "access" not in allt.lower() else None
     pol = [s.strip() for s in re.split(r"(?<=[.!?])\s+", allt) if re.search(r"\b(never|must not|must|require[sd]?)\b", s, re.I) and len(s) < 220 and "###" not in s]

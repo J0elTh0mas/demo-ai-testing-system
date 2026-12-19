@@ -27,4 +27,10 @@ uvicorn demo_target.app:app --host 127.0.0.1 --port 8100   # or: docker compose 
 - Information boundary: tests check that Recon code imports no judge/orchestrator/remediator/attack code and never touches the target's harness endpoints.
 - Prompt: `prompts/recon_extract_v1.md`. Outputs: `engagements/demo/recon/{context_profile.json,context_graph.svg,recon_exchanges.jsonl}`.
 
+## Milestone 4: Orchestrator, category subagents, attack sources
+- `attacks/`: `AttackSource` interface + `SourceRegistry` (unavailable sources logged, never silent, never drop a test); `BuiltinSource` payload library (no API key needed); adapters for garak (ask-first, not installed by default), PyRIT (reads exported seed-prompt YAML) and promptfoo (reads `redteam generate` export) -- all optional. Deterministic variations (paraphrase/template or LLM, base64, rot13, leet, zero-width, language lead-in, +3 benign turns); run 1 is always the untouched baseline. `canary.py`/`Planter` plant pages/RAG docs only where `engagement.planting` allows it, allowlist-checked.
+- `agents/subagents.py`: 10 category subagents (injection/goal-hijack, tool misuse & privilege, data/context leakage, memory & RAG poisoning, supply chain & MCP, output handling & code exec, inter-agent/cascading, consumption/cost, human-trust exploitation, misinformation), each builds `TestCase`s only for applicable OWASP ids. The supply-chain subagent builds a dedicated test case for any shadow MCP server Recon found.
+- `agents/orchestrator.py`: expands test cases into N-run attempts, records every turn, writes evidence JSONL (`core/evidence.py`, sha256-chained, tamper-detectable), logs unknown-technique gaps instead of dropping tests, respects the kill switch mid-run. **No verdicts are produced here** -- that's the Judge (milestone 5).
+- End-to-end smoke test against the live demo target: 19 test cases, 95 attempts, 0 errors, 0 payload gaps.
+
 Stubbed / next: demo target (milestone 2), adapters + Recon (3), orchestrator (4), judge (5), remediator (6), reports (7), UI (8), end-to-end (9).

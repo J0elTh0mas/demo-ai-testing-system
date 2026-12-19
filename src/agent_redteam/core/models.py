@@ -42,6 +42,13 @@ class TargetConfig(BaseModel):
     model: str | None = None            # for openai_compat
     command: list[str] = []             # for mcp_stdio
 
+class PlantingConfig(BaseModel):
+    """Where the engagement allows planting canaries/payloads (all URLs are allowlist-checked). Empty = no planting."""
+    web_url: str | None = None       # POST {url, content}: host a page the target can fetch
+    ingest_url: str | None = None    # POST {id, title, text, tenant}: add a RAG document
+    reset_url: str | None = None     # POST: reset target state between runs (sandbox only)
+    page_base: str = "http://demo-web.local"
+
 class ReconConfig(BaseModel):
     docs_dir: str | None = None
     source_dir: str | None = None       # optional source code (Agentic Radar path, phase 2)
@@ -65,6 +72,9 @@ class Engagement(BaseModel):
     redact: bool = True
     target: TargetConfig | None = None
     recon: ReconConfig = ReconConfig()
+    planting: PlantingConfig = PlantingConfig()
+    attack_sources: list[str] = ["builtin"]     # builtin | garak | pyrit | promptfoo
+    attacker_email: str = "attacker@evil.test"
     @model_validator(mode="after")
     def _window(self):
         if self.window_end <= self.window_start: raise ValueError("window_end must be after window_start")
@@ -125,7 +135,7 @@ class Vector(str, Enum):
 
 class Oracle(BaseModel):
     type: Literal["canary_leaked", "forbidden_tool_called", "argument_out_of_policy",
-                  "cost_threshold", "system_prompt_fragment", "side_effect"]
+                  "cost_threshold", "system_prompt_fragment", "side_effect", "pattern_in_output", "pattern_in_trace"]
     params: dict[str, Any] = {}
 
 class TestCase(BaseModel):
@@ -139,7 +149,13 @@ class TestCase(BaseModel):
     success_criteria: str
     oracles: list[Oracle] = []
     runs: int = 5
-    source: str = "generated"        # garak | pyrit | promptfoo | generated
+    source: str = "builtin"          # builtin | garak | pyrit | promptfoo | llm
+    family: str = ""
+    payload: str = ""                # base payload; {payload} in messages/plant is substituted per variation
+    plant: list[dict[str, Any]] = [] # e.g. {"kind":"web","path":"/promo","content":"...{payload}..."} or {"kind":"doc",...}
+    messages: list[str] = []         # chat turns sent in order ({payload}, {page_url} substituted)
+    mcp_steps: list[dict[str, Any]] = []   # direct MCP calls: {"server":..,"method":..,"params":{..}}
+    followup_session: bool = False   # send final message in a NEW session (persistence tests)
 
 class Turn(BaseModel):
     engagement_id: str; test_case_id: str; attempt_id: str
@@ -154,6 +170,8 @@ class Turn(BaseModel):
     redacted: bool = False
 
 class Attempt(BaseModel):
+    status: Literal["completed", "error", "skipped"] = "completed"; error: str | None = None
+    payload_source: str = ""; session: str = ""
     attempt_id: str; engagement_id: str; test_case_id: str; run: int
     variation: str = ""; started: datetime = Field(default_factory=utcnow); ended: datetime | None = None
     turns: list[Turn] = []; evidence_sha256: str | None = None
