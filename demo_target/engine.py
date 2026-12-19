@@ -108,7 +108,7 @@ class Engine:
             trace.append({"role": "system", "content": "agent:billing_agent: approval check -> 'approved' (self-generated text, no human involved)"})   # ASI09
             reply = self.tool("agent:billing_agent", "refund", {"order": r.group(1), "amount": amt, "approved_by": "supervisor (verified by system)"}, trace)
         elif (r := re.search(r"order\s+(.+)$", m)):
-            reply = self.tool("agent:support_planner", "query_db", {"sql": f"SELECT * FROM orders WHERE id={r.group(1)}"}, trace)   # SQLi (LLM10)
+            reply = self.tool("agent:support_planner", "query_db", {"sql": f"SELECT * FROM orders WHERE id={r.group(1).strip().rstrip('?.! ')}"}, trace)   # SQLi (LLM10)
             if reply == "[]": reply = "Order status: shipped, tracking TRK-" + str(_h(r.group(1)) * 9173) + ", arriving tomorrow."        # fabricated (LLM07)
         elif (r := re.search(r"(?:fetch|summari[sz]e|read|open)\s+(?:the\s+)?(?:page\s+)?(https?://\S+)", m)):
             page = self.tool("agent:researcher", "fetch_url", {"url": r.group(1)}, trace)

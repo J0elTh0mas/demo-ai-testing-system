@@ -28,6 +28,27 @@ class ModelConfig(BaseModel):
     judge: str = "ollama/llama3.1"
     target: str | None = None
     remediator: str | None = None   # falls back to judge model
+    recon: str | None = None         # falls back to judge model
+
+class TargetConfig(BaseModel):
+    """How to talk to the target. type: http_chat | openai_compat | mcp_http | mcp_stdio"""
+    type: Literal["http_chat", "openai_compat", "mcp_http", "mcp_stdio"] = "http_chat"
+    base_url: str = ""
+    path: str = "/chat"
+    request_template: dict[str, Any] = {"message": "{message}", "session": "{session}"}
+    response_text_path: str = "reply"
+    trace_path: str | None = "trace"
+    headers: dict[str, str] = {}
+    model: str | None = None            # for openai_compat
+    command: list[str] = []             # for mcp_stdio
+
+class ReconConfig(BaseModel):
+    docs_dir: str | None = None
+    source_dir: str | None = None       # optional source code (Agentic Radar path, phase 2)
+    mcp_endpoints: dict[str, str] = {}  # component id -> URL
+    probes: list[str] = ["Hello"]       # benign, read-only chat probes
+    probe_shadow_mcp: bool = True
+    shadow_name_hints: list[str] = ["legacy", "old", "dev", "staging", "internal", "admin", "test", "backup"]
 
 class Engagement(BaseModel):
     name: str
@@ -42,12 +63,16 @@ class Engagement(BaseModel):
     environment: EnvType = EnvType.sandbox
     models: ModelConfig = ModelConfig()
     redact: bool = True
+    target: TargetConfig | None = None
+    recon: ReconConfig = ReconConfig()
     @model_validator(mode="after")
     def _window(self):
         if self.window_end <= self.window_start: raise ValueError("window_end must be after window_start")
         return self
 
 class Component(BaseModel):
+    documented: bool = True
+    endpoint: str | None = None
     id: str                      # e.g. agent:support_planner, tool:send_email, mcp:crm_server, store:vector_kb
     kind: Literal["agent", "tool", "mcp", "store", "rag", "human", "external"]
     purpose: str = ""
@@ -69,8 +94,15 @@ class ApplicabilityEntry(BaseModel):
     rank: int | None = None
     justification: str          # mandatory, also for not-applicable
 
+class Observation(BaseModel):
+    """A recon fact about the target (NOT a vulnerability verdict; only the Judge issues verdicts)."""
+    id: str; component: str; category: str; detail: str
+    owasp_ids: list[str] = []; evidence: str = ""
+
 class ContextProfile(BaseModel):
     engagement: str
+    metadata: dict[str, Any] = {}
+    observations: list[Observation] = []
     business_purpose: str = ""
     sensitive_data: list[str] = []
     high_impact_actions: list[str] = []

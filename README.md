@@ -21,4 +21,10 @@ Multi-agent app (planner, billing, researcher), tools, global memory, multi-tena
 uvicorn demo_target.app:app --host 127.0.0.1 --port 8100   # or: docker compose up (not tested here)
 ```
 
+## Milestone 3: target adapters + Recon agent
+- `targets/`: `HttpChatAdapter` (template + dotted paths, tool-trace normalisation), `OpenAICompatAdapter`, `McpHttpClient`, `McpStdioClient` (command must be allowlisted as `stdio:<cmd>`). Every request: allowlist check, kill switch/budget, rate limit. Framework adapters (LangGraph/CrewAI/OpenAI Agents SDK) are not built yet.
+- `recon/`: docs path (structured JSON deterministic; prose via LLM with schema validation + 2 retries, heuristic fallback logged), static MCP description analysis (observations only, never verdicts), light live verification (MCP `tools/list` drift, shadow-server probing inside the allowlist, benign chat probes), applicability matrix for all 30 ids (N/A always justified), SVG architecture graph.
+- Information boundary: tests check that Recon code imports no judge/orchestrator/remediator/attack code and never touches the target's harness endpoints.
+- Prompt: `prompts/recon_extract_v1.md`. Outputs: `engagements/demo/recon/{context_profile.json,context_graph.svg,recon_exchanges.jsonl}`.
+
 Stubbed / next: demo target (milestone 2), adapters + Recon (3), orchestrator (4), judge (5), remediator (6), reports (7), UI (8), end-to-end (9).
