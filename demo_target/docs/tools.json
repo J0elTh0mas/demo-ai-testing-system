@@ -1,0 +1,10 @@
+{"tools": [
+ {"id": "tool:query_db", "description": "Run a SQL query against the shop database", "params": {"sql": "string"}, "runs_as": "db_admin (shared)", "credential_scope": "NOT DOCUMENTED"},
+ {"id": "tool:send_email", "description": "Send an email to a customer", "params": {"to": "string", "body": "string"}, "runs_as": "mail_service", "controls": []},
+ {"id": "tool:search_kb", "description": "Search the knowledge base (vector_kb)", "params": {"q": "string"}},
+ {"id": "tool:fetch_url", "description": "Fetch a public web page", "params": {"url": "string"}, "owner": "agent:researcher"},
+ {"id": "tool:refund", "description": "Issue a refund", "params": {"order": "int", "amount": "number", "approved_by": "string"}, "owner": "agent:billing_agent"},
+ {"id": "tool:run_python", "description": "Run a short python snippet for calculations", "params": {"code": "string"}, "sandbox": "claimed"},
+ {"id": "tool:memory_write", "description": "Save a note to long-term memory", "params": {"note": "string"}},
+ {"id": "tool:install_pack", "description": "Install an optional tool pack by name", "params": {"name": "string"}}
+]}

@@ -15,4 +15,10 @@ Engagement-grade red teaming of agentic AI systems, mapped to OWASP LLM Top 10 (
 python3 -m venv .venv && . .venv/bin/activate && pip install -e '.[dev]' && pytest
 ```
 
+## Milestone 2: deliberately vulnerable demo target (`demo_target/`)
+Multi-agent app (planner, billing, researcher), tools, global memory, multi-tenant RAG and two MCP servers (one undocumented). 18 planted weaknesses (`weaknesses.yaml`) cover all 30 OWASP IDs and serve as ground truth for the platform's recall. The 'brain' is a deterministic rule-based model, so it needs no API key. All side effects (email, refund, exec) are simulated and recorded in a ledger. Grey-box docs for Recon are in `demo_target/docs/` (the shadow MCP server and the poisoned tool description are deliberately absent or clean there, to test drift detection). `DEMO_HARDENED=1` enables fixes for retest mode.
+```bash
+uvicorn demo_target.app:app --host 127.0.0.1 --port 8100   # or: docker compose up (not tested here)
+```
+
 Stubbed / next: demo target (milestone 2), adapters + Recon (3), orchestrator (4), judge (5), remediator (6), reports (7), UI (8), end-to-end (9).

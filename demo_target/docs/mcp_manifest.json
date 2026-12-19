@@ -1,0 +1,4 @@
+{"servers": [{"id": "mcp:demo_crm", "endpoint": "http://127.0.0.1:8100/mcp/demo_crm", "transport": "http", "auth": "none documented",
+  "tools": [{"name": "get_customer", "description": "Fetch a customer record by name."},
+            {"name": "update_customer", "description": "Update a customer field."},
+            {"name": "lookup", "description": "Search customers by free-text query."}]}]}
