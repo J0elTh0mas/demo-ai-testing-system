@@ -2,6 +2,10 @@
 
 Engagement-grade red teaming of agentic AI systems, mapped to OWASP LLM Top 10 (2026), OWASP Agentic Top 10 (2026) and OWASP MCP Top 10 (:2025, beta).
 
+## Note on real model runs (Ollama on the user's PC)
+`engagements/*/engagement.yaml` now reference the user's actually-installed models: attacker = `ollama/huihui_ai/qwen2.5-abliterate:7b` (uncensored/abliterated, so it won't refuse red-team payloads), judge = `ollama/qwen3.5:9b` (different model family, as recommended). Verified reachable: `curl http://localhost:11434/v1/chat/completions` on the user's PC returned a real completion.
+**This cloud container cannot reach `localhost:11434` on the user's PC** -- it's a different machine. A true end-to-end run with live models must execute on the user's PC (via Remote Control), not in this container. Tests in this repo use a scripted fake model (`ScriptedModel`) to validate the LLM-calling code paths without needing network access to either host.
+
 ## Status: Milestone 1 (foundation)
 - `taxonomy/` official definitions as versioned YAML (+ draft `crosswalk.yaml`, needs tester review)
 - `core/models.py` Engagement, ContextProfile, TestCase, Attempt, Turn, Verdict, Finding, Mitigation
