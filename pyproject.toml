@@ -1,0 +1,16 @@
+[project]
+name = "agent-redteam"
+version = "0.1.0"
+description = "Demo AI Testing System: agentic AI red-teaming platform"
+requires-python = ">=3.11"
+dependencies = ["litellm>=1.114,<2", "pydantic>=2.7", "pyyaml>=6", "fastapi>=0.110"]
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

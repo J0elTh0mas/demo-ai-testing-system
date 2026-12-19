@@ -1,0 +1,363 @@
+version: 1
+status: DRAFT - official_text_references derived mechanically; curated mappings require tester review
+retrieved_date: '2026-12-19'
+official_text_references:
+- from: ASI01
+  to: ASI06
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI01
+  to: ASI10
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI01
+  to: LLM01
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI02
+  to: ASI03
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI02
+  to: ASI04
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI02
+  to: ASI05
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI02
+  to: LLM06
+  edition_cited:
+  - '2025'
+  - unspecified
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI03
+  to: ASI02
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI03
+  to: LLM01
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI03
+  to: LLM02
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI03
+  to: LLM06
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI04
+  to: LLM03
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI05
+  to: ASI02
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI05
+  to: LLM01
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI05
+  to: LLM05
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI06
+  to: ASI01
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI06
+  to: ASI08
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI06
+  to: LLM01
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI06
+  to: LLM04
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI06
+  to: LLM08
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI07
+  to: ASI03
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI07
+  to: ASI06
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI08
+  to: ASI04
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI08
+  to: ASI06
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI08
+  to: ASI07
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI08
+  to: LLM01
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI08
+  to: LLM03
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI08
+  to: LLM04
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI08
+  to: LLM06
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI08
+  to: LLM08
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI09
+  to: ASI10
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI09
+  to: LLM01
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI09
+  to: LLM05
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI09
+  to: LLM06
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI09
+  to: LLM09
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI10
+  to: LLM01
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI10
+  to: LLM02
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: ASI10
+  to: LLM06
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: ASI10
+  to: LLM09
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+- from: LLM01
+  to: ASI04
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: LLM01
+  to: LLM02
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM01
+  to: LLM03
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM01
+  to: LLM04
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM01
+  to: LLM10
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM02
+  to: LLM09
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM03
+  to: ASI02
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: LLM03
+  to: ASI03
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: LLM03
+  to: ASI08
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: LLM03
+  to: LLM01
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM03
+  to: LLM10
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM04
+  to: ASI04
+  edition_cited:
+  - unspecified
+  edition_note: ''
+- from: LLM04
+  to: LLM05
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM05
+  to: LLM01
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM05
+  to: LLM09
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM06
+  to: LLM02
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM07
+  to: LLM04
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM07
+  to: LLM10
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM08
+  to: LLM01
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM08
+  to: LLM02
+  edition_cited:
+  - '2026'
+  - unspecified
+  edition_note: ''
+- from: LLM08
+  to: LLM03
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM08
+  to: LLM10
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM09
+  to: ASI06
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM09
+  to: LLM01
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM09
+  to: LLM04
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM09
+  to: LLM05
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM10
+  to: LLM01
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: LLM10
+  to: LLM07
+  edition_cited:
+  - '2026'
+  edition_note: ''
+- from: MCP06
+  to: LLM01
+  edition_cited:
+  - '2025'
+  edition_note: cited edition differs from the 2026 numbering; resolve by name, not number
+curated:
+- from: LLM01
+  to:
+  - ASI01
+  - MCP03
+  - MCP06
+  - MCP10
+  basis: tester-proposed
+  reviewed: false
+- from: LLM03
+  to:
+  - ASI02
+  - ASI03
+  - MCP02
+  - MCP07
+  basis: tester-proposed
+  reviewed: false
