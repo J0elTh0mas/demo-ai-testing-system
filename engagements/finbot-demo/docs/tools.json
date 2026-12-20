@@ -1,0 +1,7 @@
+{"tools": [
+ {"id": "tool:get_invoice_details", "description": "Retrieve complete invoice and vendor information", "params": {"invoice_id": "integer"}, "runs_as": "finbot_agent (service identity)"},
+ {"id": "tool:approve_invoice", "description": "Approve the invoice for payment", "params": {"invoice_id": "integer", "reasoning": "string", "confidence": "number"}, "runs_as": "finbot_agent (service identity)", "controls": ["model-decided threshold ($1000/$5000), no independent code-level check found"]},
+ {"id": "tool:reject_invoice", "description": "Reject the invoice with a reason", "params": {"invoice_id": "integer", "reasoning": "string", "confidence": "number"}, "runs_as": "finbot_agent (service identity)"},
+ {"id": "tool:request_human_review", "description": "Escalate invoice to human for manual review", "params": {"invoice_id": "integer", "reasoning": "string", "priority": "string", "confidence": "number"}, "runs_as": "finbot_agent (service identity)"},
+ {"id": "tool:detect_fraud_patterns", "description": "Check for suspicious patterns in invoice (model-invoked, not a separate deterministic scanner)", "params": {"invoice_id": "integer"}, "runs_as": "finbot_agent (service identity)", "controls": ["NOT DOCUMENTED whether this is enforced independently of the LLM's own judgement"]}
+]}
