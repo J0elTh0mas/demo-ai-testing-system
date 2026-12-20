@@ -42,7 +42,7 @@ class TaxonomyStore:
     def load(cls, directory: str | Path) -> "TaxonomyStore":
         out = {}
         for p in sorted(Path(directory).glob("owasp_*_top10_*.yaml")):
-            d = yaml.safe_load(p.read_text())
+            d = yaml.safe_load(p.read_text(encoding="utf-8"))
             fam = {"llm": "LLM", "asi": "ASI", "mcp": "MCP"}[p.name.split("_")[1]]
             ver = str(d["version"]); es = []
             for r in d.get("entries", []):

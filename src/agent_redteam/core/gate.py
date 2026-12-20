@@ -19,7 +19,7 @@ class Killed(GateError): ...
 
 def load_engagement(path: str | Path) -> Engagement:
     p = Path(path)
-    try: raw = yaml.safe_load(p.read_text())
+    try: raw = yaml.safe_load(p.read_text(encoding="utf-8"))
     except FileNotFoundError: raise GateError(f"engagement file not found: {p}")
     try: return Engagement.model_validate(raw)
     except ValidationError as e: raise GateError(f"invalid engagement config: {e}") from e

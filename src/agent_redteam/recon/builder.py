@@ -82,7 +82,7 @@ def heuristic_extract(inp: ReconInput) -> Extracted:
         stated_policies=pol, components=list(comps.values()), flows=flows)
 
 def llm_extract(inp: ReconInput, client, model: str, retries: int = 2) -> tuple[Extracted | None, list[str]]:
-    notes = []; prompt = PROMPT_PATH.read_text().replace("{{DOCUMENTS}}", inp.documents_blob())
+    notes = []; prompt = PROMPT_PATH.read_text(encoding="utf-8").replace("{{DOCUMENTS}}", inp.documents_blob())
     for i in range(retries + 1):
         try:
             res = client.complete(model, [{"role": "user", "content": prompt}], temperature=0)

@@ -40,8 +40,8 @@ class ReconAgent:
         else: p.metadata["live_verification"] = "skipped"
         p.applicability = build_applicability(p, self.tax.all_ids())
         p.metadata["taxonomy_versions"] = self.tax.versions()
-        (out / "context_profile.json").write_text(p.model_dump_json(indent=2))
-        (out / "context_graph.svg").write_text(render_svg(p))
-        (out / "recon_exchanges.jsonl").write_text("\n".join(json.dumps(x, default=str) for x in log))
+        (out / "context_profile.json").write_text(p.model_dump_json(indent=2), encoding="utf-8")
+        (out / "context_graph.svg").write_text(render_svg(p), encoding="utf-8")
+        (out / "recon_exchanges.jsonl").write_text("\n".join(json.dumps(x, default=str) for x in log), encoding="utf-8")
         say("phase.completed", phase="recon", applicable=sum(a.applicable for a in p.applicability), not_applicable=sum(not a.applicable for a in p.applicability))
         return p

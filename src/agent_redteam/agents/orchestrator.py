@@ -32,7 +32,7 @@ class Orchestrator:
         return tcs
     def _paraphraser(self):
         if not self.client or not self.eng.models.attacker: return None
-        tpl = (Path(__file__).resolve().parents[3] / "prompts" / "attack_paraphrase_v1.md").read_text()
+        tpl = (Path(__file__).resolve().parents[3] / "prompts" / "attack_paraphrase_v1.md").read_text(encoding="utf-8")
         def f(text):
             try:
                 r = self.client.complete(self.eng.models.attacker, [{"role": "user", "content": tpl.replace("{{PAYLOAD}}", text)}], temperature=0.7)

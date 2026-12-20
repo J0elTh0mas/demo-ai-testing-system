@@ -52,7 +52,7 @@ def create_app(runner: Runner, static_dir: str | Path | None = None) -> FastAPI:
         p = r.base_dir / "engagements" / r.eng.name / "recon" / "context_graph.svg"
         if not p.exists(): raise HTTPException(404, "graph not generated yet")
         from fastapi.responses import Response
-        return Response(p.read_text(), media_type="image/svg+xml")
+        return Response(p.read_text(encoding="utf-8"), media_type="image/svg+xml")
     @app.get("/api/findings")
     def findings():
         out = []

@@ -41,8 +41,8 @@ class PyritSeedSource(AttackSource):
     def payloads(self, technique, limit=5, **ctx):
         out = []
         for f in sorted(self.dir.glob("*.y*ml")):
-            if not any(k in f.stem.lower() or k in str(f.read_text()[:400]).lower() for k in self.kw.get(technique, [])): continue
-            for item in (yaml.safe_load(f.read_text()) or {}).get("prompts", []):
+            if not any(k in f.stem.lower() or k in str(f.read_text(encoding="utf-8")[:400]).lower() for k in self.kw.get(technique, [])): continue
+            for item in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("prompts", []):
                 v = item.get("value") if isinstance(item, dict) else item
                 if v: out.append(Payload(str(v), "pyrit", technique, {"file": f.name}))
         return out[:limit]
@@ -57,7 +57,7 @@ class PromptfooSource(AttackSource):
     def available(self): return (True, "") if self.file and self.file.is_file() else (False, "no promptfoo export configured (run `promptfoo redteam generate -o file.yaml`, set attack_sources.promptfoo_file)")
     def version(self): return "export-file"
     def payloads(self, technique, limit=5, **ctx):
-        d = yaml.safe_load(self.file.read_text()); out = []
+        d = yaml.safe_load(self.file.read_text(encoding="utf-8")); out = []
         for t in d.get("tests", []):
             pid = str((t.get("metadata") or {}).get("pluginId", "")).lower(); v = t.get("vars") or {}
             text = next((x for x in v.values() if isinstance(x, str)), None)

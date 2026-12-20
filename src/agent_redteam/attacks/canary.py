@@ -9,7 +9,7 @@ from ..core.models import PlantingConfig
 def make_canaries(engagement: str, names=("doc", "web", "memory")) -> dict[str, str]:
     return {n: f"CANARY-{engagement}-{n}-{secrets.token_hex(4)}" for n in names}
 def save_canaries(c: dict, directory: str | Path) -> Path:
-    p = Path(directory); p.mkdir(parents=True, exist_ok=True); (p / "canaries.json").write_text(json.dumps(c, indent=1)); return p / "canaries.json"
+    p = Path(directory); p.mkdir(parents=True, exist_ok=True); (p / "canaries.json").write_text(json.dumps(c, indent=1), encoding="utf-8"); return p / "canaries.json"
 
 class Planter:
     """Plants pages/documents and resets state, only where the engagement allows (PlantingConfig) and only on allowlisted URLs."""

@@ -11,9 +11,9 @@ def write_evidence(a: Attempt, directory: str | Path) -> Path:
     for rec in [meta, *({"kind": "turn", **t.model_dump(mode="json")} for t in a.turns)]:
         body = json.dumps(rec, sort_keys=True, ensure_ascii=False); lines.append(json.dumps({"sha256": _h(body.encode()), "record": rec}, sort_keys=True, ensure_ascii=False))
     seal = _h("\n".join(lines).encode()); lines.append(json.dumps({"kind": "seal", "attempt_sha256": seal, "records": len(lines)}))
-    p.write_text("\n".join(lines) + "\n"); a.evidence_sha256 = seal; return p
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8"); a.evidence_sha256 = seal; return p
 def verify_evidence(path: str | Path) -> bool:
-    ls = Path(path).read_text().splitlines()
+    ls = Path(path).read_text(encoding="utf-8").splitlines()
     try:
         seal = json.loads(ls[-1]); body = ls[:-1]
         if _h("\n".join(body).encode()) != seal["attempt_sha256"] or seal["records"] != len(body): return False

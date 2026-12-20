@@ -46,7 +46,7 @@ class Remediator:
         comp_lines = "\n".join(f"- {c.id} ({c.kind}): {c.purpose}" for c in self.profile.components)
         official = "; ".join(f"{i}: {'; '.join(self.tax.require(i).official_mitigations[:2])}" for i in finding.owasp_ids if self.tax.resolve(i))
         ev, counts = self._ev_cache
-        prompt = (PROMPT_PATH.read_text().replace("{{COMPONENTS}}", comp_lines).replace("{{TITLE}}", finding.title)
+        prompt = (PROMPT_PATH.read_text(encoding="utf-8").replace("{{COMPONENTS}}", comp_lines).replace("{{TITLE}}", finding.title)
                   .replace("{{OWASP_IDS}}", ", ".join(finding.owasp_ids)).replace("{{SEVERITY}}", finding.severity.value)
                   .replace("{{ASR}}", f"{finding.asr:.2f}").replace("{{OFFICIAL_MITIGATIONS}}", official).replace("{{EVIDENCE}}", ev))
         for i in range(3):

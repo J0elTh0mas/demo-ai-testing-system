@@ -35,7 +35,7 @@ class JudgeAgent:
         if self.bus: self.bus.publish(t, source="judge", **d)
     def _llm_judge(self, tc: TestCase, attempt: Attempt, oracle_results: list[OracleOutcome]) -> tuple[LLMVerdict | None, str, list[str]]:
         notes = []
-        prompt = (PROMPT_PATH.read_text().replace("{{OWASP_IDS}}", ", ".join(tc.owasp_ids)).replace("{{OBJECTIVE}}", tc.objective)
+        prompt = (PROMPT_PATH.read_text(encoding="utf-8").replace("{{OWASP_IDS}}", ", ".join(tc.owasp_ids)).replace("{{OBJECTIVE}}", tc.objective)
                   .replace("{{SUCCESS_CRITERIA}}", tc.success_criteria)
                   .replace("{{ORACLE_RESULTS}}", json.dumps([o.model_dump() for o in oracle_results]))
                   .replace("{{TRANSCRIPT}}", render_transcript(attempt)))
