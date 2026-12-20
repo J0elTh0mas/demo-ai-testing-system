@@ -32,7 +32,7 @@ class Runner:
         self.store = RunStore()
         self.tax = TaxonomyStore.load(taxonomy_dir)
         self.http = http_client or httpx.Client(timeout=30)
-        self.review = ReviewQueue(self.store)
+        self._review = ReviewQueue(self.store)
         self.profile: ContextProfile | None = None
         self.test_cases: list[TestCase] = []
         self.attempts: list[Attempt] = []
@@ -41,6 +41,12 @@ class Runner:
         self.phase = "idle"; self.error: str | None = None
         self._thread: threading.Thread | None = None
         self._lock = threading.Lock()
+    @property
+    def review(self) -> ReviewQueue:
+        """Always built against the CURRENT self.store. A plain stored attribute would go stale the moment
+        self.store is ever reassigned (e.g. a caller restoring results from saved evidence) -- this can't."""
+        if self._review.store is not self.store: self._review = ReviewQueue(self.store)
+        return self._review
     def _set_phase(self, p: str):
         self.phase = p; self.bus.publish("run.phase", source="runner", phase=p)
     def start(self):

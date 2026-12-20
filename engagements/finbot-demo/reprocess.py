@@ -55,10 +55,6 @@ verdicts, findings = judge.judge_all(test_cases, by_tc)
 for v in verdicts: store.save_verdict(v)
 for f in findings: store.save_finding(f)
 print(f"\nFindings after fix: {[(f.finding_id, f.severity.value, round(f.asr,2), f.owasp_ids) for f in findings]}")
-for f in findings:
-    print("DEBUG severity repr:", repr(f.severity), type(f.severity))
-    print("DEBUG in reportable (fresh ReviewQueue):", f in __import__("agent_redteam.core.review", fromlist=["ReviewQueue"]).ReviewQueue(store).reportable())
-
 
 tcs_by_id = {t.id: t for t in test_cases}; atts_by_id = {a.attempt_id: a for a in attempts}
 rem = Remediator(profile, tax, client=None, bus=bus)

@@ -122,3 +122,17 @@ def test_control_pause_resume_and_kill():
     assert client.post("/api/control/resume").json()["ok"] and runner.control._run.is_set()
     assert client.post("/api/control/kill").json()["ok"] and runner.control.killed
     assert client.post("/api/control/bogus").status_code == 400
+
+def test_runner_review_property_tracks_store_reassignment():
+    """Regression: Runner.review used to be bound to self.store at __init__ time, so replacing
+    self.store later (e.g. restoring results from saved evidence) silently left review querying
+    an empty, stale store -- every finding looked non-reportable no matter its severity."""
+    from agent_redteam.core.db import RunStore
+    from agent_redteam.core.models import Finding
+    eng = load_engagement(ROOT / "engagements/demo/engagement.yaml"); eng.recon.docs_dir = "demo_target/docs"
+    runner = Runner(eng, ROOT / "taxonomy", base_dir=ROOT)
+    new_store = RunStore()
+    new_store.save_finding(Finding(finding_id="F1", test_case_id="t", owasp_ids=["LLM01"], title="x", severity="Low", asr=0.1, attempt_ids=["a1"]))
+    runner.store = new_store
+    assert runner.review.store is new_store
+    assert len(runner.review.reportable()) == 1
