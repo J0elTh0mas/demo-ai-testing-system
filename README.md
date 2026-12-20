@@ -79,3 +79,16 @@ python -m agent_redteam.api.app engagements/demo/engagement.yaml --autostart    
 ```
 
 Not built (by design, per the brief): Agentic Radar integration, an MCP scanner, garak/PyRIT/promptfoo live installs, framework adapters (LangGraph/CrewAI/OpenAI Agents SDK), and a Docker Compose wrapper -- all named as phase 2 / ask-first items. demo target (milestone 2), adapters + Recon (3), orchestrator (4), judge (5), remediator (6), reports (7), UI (8), end-to-end (9).
+
+## Oversight (NOT part of the platform)
+`oversight/overseer.py` is a standalone, out-of-band QA auditor for a finished engagement -- not imported
+by `src/agent_redteam`, not in `pyproject.toml`, never called by the pipeline. It reads a running dashboard's
+own REST API and the raw evidence files, independently cross-checks every attempt for the kind of config/
+wiring bug a human would otherwise only catch by manually re-reading transcripts next to stored verdicts
+(exactly what happened during this project's FinBot integration), and optionally gets a second opinion from
+an LLM that never sees the stored verdict or rationale. See `oversight/README.md`.
+
+## Handover
+`HANDOVER.md` is a point-in-time snapshot for picking this project up in a new chat session with no lost
+context -- architecture, both live environments, running processes, the FinBot finding, bugs found/fixed,
+and what's still open.
