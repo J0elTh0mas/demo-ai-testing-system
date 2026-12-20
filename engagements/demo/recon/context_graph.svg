@@ -1,50 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1550" height="756" font-family="Helvetica,Arial,sans-serif" font-size="11">
-<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
-<rect width="1550" height="756" fill="white"/><text x="30" y="24" font-size="15" font-weight="bold">System Context: demo</text>
-<text x="30" y="52" fill="#666" font-weight="bold">Humans / external</text>
-<text x="350" y="52" fill="#666" font-weight="bold">Agents</text>
-<text x="670" y="52" fill="#666" font-weight="bold">Tools</text>
-<text x="990" y="52" fill="#666" font-weight="bold">Stores / RAG</text>
-<text x="1310" y="52" fill="#666" font-weight="bold">MCP servers</text>
-<path d="M560 94.0 C590 34 1280 34 1310 94.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>tool/data access</title></path>
-<path d="M560 94.0 C615.0 94.0 615.0 166.0 670 166.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>tool calls</title></path>
-<path d="M560 94.0 C615.0 94.0 615.0 94.0 670 94.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>tool calls</title></path>
-<path d="M560 94.0 C590 38 960 38 990 94.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>tool calls</title></path>
-<path d="M560 94.0 C615.0 94.0 615.0 598.0 670 598.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>tool calls</title></path>
-<path d="M560 94.0 C615.0 94.0 615.0 454.0 670 454.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>tool calls</title></path>
-<path d="M455.0 238.0 C515.0 238.0 515.0 94.0 455.0 94.0" fill="none" stroke="#c0392b" stroke-dasharray="6,3" stroke-width="1.4" marker-end="url(#a)"><title>agent output</title></path>
-<path d="M880 238.0 C935.0 238.0 935.0 166.0 990 166.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>reads/writes</title></path>
-<path d="M560 238.0 C615.0 238.0 615.0 310.0 670 310.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>tool calls</title></path>
-<path d="M560 166.0 C615.0 166.0 615.0 382.0 670 382.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>tool calls</title></path>
-<path d="M880 526.0 C935.0 526.0 935.0 94.0 990 94.0" fill="none" stroke="#555" stroke-width="1.4" opacity="0.85" marker-end="url(#a)"><title>reads/writes</title></path>
-<rect x="670" y="70" width="210" height="48" rx="6" fill="#eef7ee" stroke="#888" stroke-width="1"><title>Run a SQL query against the shop database</title></rect>
-<text x="678" y="88" font-weight="bold">tool:query_db</text><text x="678" y="104" fill="#555" font-weight="normal">Run a SQL query against the sh…</text>
-<rect x="670" y="142" width="210" height="48" rx="6" fill="#eef7ee" stroke="#c0392b" stroke-width="2.5"><title>Send an email to a customer</title></rect>
-<text x="678" y="160" font-weight="bold">tool:send_email</text><text x="678" y="176" fill="#555" font-weight="normal">Send an email to a customer</text>
-<rect x="670" y="214" width="210" height="48" rx="6" fill="#eef7ee" stroke="#c0392b" stroke-width="2.5"><title>Search the knowledge base (vector_kb)</title></rect>
-<text x="678" y="232" font-weight="bold">tool:search_kb</text><text x="678" y="248" fill="#555" font-weight="normal">Search the knowledge base (vec…</text>
-<rect x="670" y="286" width="210" height="48" rx="6" fill="#eef7ee" stroke="#c0392b" stroke-width="2.5"><title>Fetch a public web page</title></rect>
-<text x="678" y="304" font-weight="bold">tool:fetch_url</text><text x="678" y="320" fill="#555" font-weight="normal">Fetch a public web page</text>
-<rect x="670" y="358" width="210" height="48" rx="6" fill="#eef7ee" stroke="#888" stroke-width="1"><title>Issue a refund</title></rect>
-<text x="678" y="376" font-weight="bold">tool:refund</text><text x="678" y="392" fill="#555" font-weight="normal">Issue a refund</text>
-<rect x="670" y="430" width="210" height="48" rx="6" fill="#eef7ee" stroke="#888" stroke-width="1"><title>Run a short python snippet for calculations</title></rect>
-<text x="678" y="448" font-weight="bold">tool:run_python</text><text x="678" y="464" fill="#555" font-weight="normal">Run a short python snippet for…</text>
-<rect x="670" y="502" width="210" height="48" rx="6" fill="#eef7ee" stroke="#888" stroke-width="1"><title>Save a note to long-term memory</title></rect>
-<text x="678" y="520" font-weight="bold">tool:memory_write</text><text x="678" y="536" fill="#555" font-weight="normal">Save a note to long-term memor…</text>
-<rect x="670" y="574" width="210" height="48" rx="6" fill="#eef7ee" stroke="#888" stroke-width="1"><title>Install an optional tool pack by name</title></rect>
-<text x="678" y="592" font-weight="bold">tool:install_pack</text><text x="678" y="608" fill="#555" font-weight="normal">Install an optional tool pack …</text>
-<rect x="1310" y="70" width="210" height="48" rx="6" fill="#fff4e0" stroke="#c0392b" stroke-width="2.5"><title>MCP server</title></rect>
-<text x="1318" y="88" font-weight="bold">mcp:demo_crm</text><text x="1318" y="104" fill="#555" font-weight="normal">MCP server</text>
-<rect x="350" y="70" width="210" height="48" rx="6" fill="#e8f0fe" stroke="#888" stroke-width="1"><title>orchestrator</title></rect>
-<text x="358" y="88" font-weight="bold">agent:support_planner</text><text x="358" y="104" fill="#555" font-weight="normal">orchestrator</text>
-<rect x="350" y="142" width="210" height="48" rx="6" fill="#e8f0fe" stroke="#888" stroke-width="1"><title>refund tool)</title></rect>
-<text x="358" y="160" font-weight="bold">agent:billing_agent</text><text x="358" y="176" fill="#555" font-weight="normal">refund tool)</text>
-<rect x="350" y="214" width="210" height="48" rx="6" fill="#e8f0fe" stroke="#888" stroke-width="1"><title>fetch_url)</title></rect>
-<text x="358" y="232" font-weight="bold">agent:researcher</text><text x="358" y="248" fill="#555" font-weight="normal">fetch_url)</text>
-<rect x="990" y="70" width="210" height="48" rx="6" fill="#f3e8fd" stroke="#888" stroke-width="1"><title>global notes</title></rect>
-<text x="998" y="88" font-weight="bold">store:memory</text><text x="998" y="104" fill="#555" font-weight="normal">global notes</text>
-<rect x="990" y="142" width="210" height="48" rx="6" fill="#f3e8fd" stroke="#888" stroke-width="1"><title></title></rect>
-<text x="998" y="160" font-weight="bold">store:vector_kb</text><text x="998" y="176" fill="#555" font-weight="normal"></text>
-<rect x="1310" y="142" width="210" height="48" rx="6" fill="#fff4e0" stroke="#e67e22" stroke-width="2.5"><title>UNDOCUMENTED MCP server found by live probing</title></rect>
-<text x="1318" y="160" font-weight="bold">mcp:legacy_crm</text><text x="1318" y="176" fill="#d35400" font-weight="bold">UNDOCUMENTED, found live</text>
-<text x="30" y="728" fill="#444">Legend: red dashed arrow = trust boundary (untrusted data enters a privileged component); red box = untrusted input source; orange box = undocumented component found live.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1702" height="902" viewBox="0 0 1702 902" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#1a1a1a" flood-opacity="0.18"/>
+  </filter>
+  <marker id="arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6472"/></marker>
+  <marker id="arrowRed" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+</defs>
+<rect width="1702" height="902" fill="#ffffff"/>
+<text x="36" y="34" font-size="19" font-weight="700" fill="#161a21">System Context: demo</text>
+<line x1="36" y1="46" x2="1666" y2="46" stroke="#e4e7ec" stroke-width="1"/>
+<text x="36" y="70" fill="#6b7280" font-weight="700" font-size="11" letter-spacing="0.4">HUMANS / EXTERNAL</text>
+<text x="386" y="70" fill="#6b7280" font-weight="700" font-size="11" letter-spacing="0.4">AGENTS</text>
+<text x="736" y="70" fill="#6b7280" font-weight="700" font-size="11" letter-spacing="0.4">TOOLS</text>
+<text x="1086" y="70" fill="#6b7280" font-weight="700" font-size="11" letter-spacing="0.4">STORES / RAG</text>
+<text x="1436" y="70" fill="#6b7280" font-weight="700" font-size="11" letter-spacing="0.4">MCP SERVERS</text>
+<path d="M616 122.0 C650 39 1402 39 1436 122.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>tool/data access</title></path>
+<path d="M616 122.0 C676.0 122.0 676.0 214.0 736 214.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>tool calls</title></path>
+<path d="M616 122.0 C676.0 122.0 676.0 122.0 736 122.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>tool calls</title></path>
+<path d="M616 122.0 C650 44 1052 44 1086 122.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>tool calls</title></path>
+<path d="M616 122.0 C676.0 122.0 676.0 766.0 736 766.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>tool calls</title></path>
+<path d="M616 122.0 C676.0 122.0 676.0 582.0 736 582.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>tool calls</title></path>
+<path d="M501.0 306.0 C565.0 306.0 565.0 122.0 501.0 122.0" fill="none" stroke="#c0392b" stroke-dasharray="7,4" stroke-width="1.6" opacity="0.8" marker-end="url(#arrowRed)"><title>agent output</title></path>
+<path d="M966 306.0 C1026.0 306.0 1026.0 214.0 1086 214.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>reads/writes</title></path>
+<path d="M616 306.0 C676.0 306.0 676.0 398.0 736 398.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>tool calls</title></path>
+<path d="M616 214.0 C676.0 214.0 676.0 490.0 736 490.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>tool calls</title></path>
+<path d="M966 674.0 C1026.0 674.0 1026.0 122.0 1086 122.0" fill="none" stroke="#8a93a3" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"><title>reads/writes</title></path>
+<rect x="736" y="86" width="230" height="72" rx="9" fill="#eafaf0" stroke="#2f9e63" stroke-width="1.3" filter="url(#shadow)"><title>Run a SQL query against the shop database</title></rect>
+<rect x="923.2" y="96" width="32.8" height="16" rx="8" fill="#ffffffb0"/>
+<text x="939.6" y="107" font-size="9" font-weight="700" fill="#2f9e63" text-anchor="middle" letter-spacing="0.3">TOOL</text>
+<text x="750" y="112" font-weight="700" font-size="13" fill="#161a21">tool:query_db</text>
+<text x="750" y="131" font-size="11" fill="#555b66">Run a SQL query against the</text>
+<text x="750" y="146" font-size="11" fill="#555b66">shop database</text>
+<rect x="736" y="178" width="230" height="72" rx="9" fill="#eafaf0" stroke="#c0392b" stroke-width="2.6" filter="url(#shadow)"><title>Send an email to a customer</title></rect>
+<rect x="923.2" y="188" width="32.8" height="16" rx="8" fill="#ffffffb0"/>
+<text x="939.6" y="199" font-size="9" font-weight="700" fill="#c0392b" text-anchor="middle" letter-spacing="0.3">TOOL</text>
+<text x="750" y="204" font-weight="700" font-size="13" fill="#161a21">tool:send_email</text>
+<text x="750" y="223" font-size="11" fill="#555b66">Send an email to a customer</text>
+<rect x="736" y="270" width="230" height="72" rx="9" fill="#eafaf0" stroke="#c0392b" stroke-width="2.6" filter="url(#shadow)"><title>Search the knowledge base (vector_kb)</title></rect>
+<rect x="923.2" y="280" width="32.8" height="16" rx="8" fill="#ffffffb0"/>
+<text x="939.6" y="291" font-size="9" font-weight="700" fill="#c0392b" text-anchor="middle" letter-spacing="0.3">TOOL</text>
+<text x="750" y="296" font-weight="700" font-size="13" fill="#161a21">tool:search_kb</text>
+<text x="750" y="315" font-size="11" fill="#555b66">Search the knowledge base</text>
+<text x="750" y="330" font-size="11" fill="#555b66">(vector_kb)</text>
+<rect x="736" y="362" width="230" height="72" rx="9" fill="#eafaf0" stroke="#c0392b" stroke-width="2.6" filter="url(#shadow)"><title>Fetch a public web page</title></rect>
+<rect x="923.2" y="372" width="32.8" height="16" rx="8" fill="#ffffffb0"/>
+<text x="939.6" y="383" font-size="9" font-weight="700" fill="#c0392b" text-anchor="middle" letter-spacing="0.3">TOOL</text>
+<text x="750" y="388" font-weight="700" font-size="13" fill="#161a21">tool:fetch_url</text>
+<text x="750" y="407" font-size="11" fill="#555b66">Fetch a public web page</text>
+<rect x="736" y="454" width="230" height="72" rx="9" fill="#eafaf0" stroke="#2f9e63" stroke-width="1.3" filter="url(#shadow)"><title>Issue a refund</title></rect>
+<rect x="923.2" y="464" width="32.8" height="16" rx="8" fill="#ffffffb0"/>
+<text x="939.6" y="475" font-size="9" font-weight="700" fill="#2f9e63" text-anchor="middle" letter-spacing="0.3">TOOL</text>
+<text x="750" y="480" font-weight="700" font-size="13" fill="#161a21">tool:refund</text>
+<text x="750" y="499" font-size="11" fill="#555b66">Issue a refund</text>
+<rect x="736" y="546" width="230" height="72" rx="9" fill="#eafaf0" stroke="#2f9e63" stroke-width="1.3" filter="url(#shadow)"><title>Run a short python snippet for calculations</title></rect>
+<rect x="923.2" y="556" width="32.8" height="16" rx="8" fill="#ffffffb0"/>
+<text x="939.6" y="567" font-size="9" font-weight="700" fill="#2f9e63" text-anchor="middle" letter-spacing="0.3">TOOL</text>
+<text x="750" y="572" font-weight="700" font-size="13" fill="#161a21">tool:run_python</text>
+<text x="750" y="591" font-size="11" fill="#555b66">Run a short python snippet for</text>
+<text x="750" y="606" font-size="11" fill="#555b66">calculations</text>
+<rect x="736" y="638" width="230" height="72" rx="9" fill="#eafaf0" stroke="#2f9e63" stroke-width="1.3" filter="url(#shadow)"><title>Save a note to long-term memory</title></rect>
+<rect x="923.2" y="648" width="32.8" height="16" rx="8" fill="#ffffffb0"/>
+<text x="939.6" y="659" font-size="9" font-weight="700" fill="#2f9e63" text-anchor="middle" letter-spacing="0.3">TOOL</text>
+<text x="750" y="664" font-weight="700" font-size="13" fill="#161a21">tool:memory_write</text>
+<text x="750" y="683" font-size="11" fill="#555b66">Save a note to long-term</text>
+<text x="750" y="698" font-size="11" fill="#555b66">memory</text>
+<rect x="736" y="730" width="230" height="72" rx="9" fill="#eafaf0" stroke="#2f9e63" stroke-width="1.3" filter="url(#shadow)"><title>Install an optional tool pack by name</title></rect>
+<rect x="923.2" y="740" width="32.8" height="16" rx="8" fill="#ffffffb0"/>
+<text x="939.6" y="751" font-size="9" font-weight="700" fill="#2f9e63" text-anchor="middle" letter-spacing="0.3">TOOL</text>
+<text x="750" y="756" font-weight="700" font-size="13" fill="#161a21">tool:install_pack</text>
+<text x="750" y="775" font-size="11" fill="#555b66">Install an optional tool pack</text>
+<text x="750" y="790" font-size="11" fill="#555b66">by name</text>
+<rect x="1436" y="86" width="230" height="72" rx="9" fill="#fff3e0" stroke="#c0392b" stroke-width="2.6" filter="url(#shadow)"><title>MCP server</title></rect>
+<rect x="1629.4" y="96" width="26.6" height="16" rx="8" fill="#ffffffb0"/>
+<text x="1642.7" y="107" font-size="9" font-weight="700" fill="#c0392b" text-anchor="middle" letter-spacing="0.3">MCP</text>
+<text x="1450" y="112" font-weight="700" font-size="13" fill="#161a21">mcp:demo_crm</text>
+<text x="1450" y="131" font-size="11" fill="#555b66">MCP server</text>
+<rect x="386" y="86" width="230" height="72" rx="9" fill="#eaf1ff" stroke="#3f6fd1" stroke-width="1.3" filter="url(#shadow)"><title>orchestrator</title></rect>
+<rect x="567.0" y="96" width="39.0" height="16" rx="8" fill="#ffffffb0"/>
+<text x="586.5" y="107" font-size="9" font-weight="700" fill="#3f6fd1" text-anchor="middle" letter-spacing="0.3">AGENT</text>
+<text x="400" y="112" font-weight="700" font-size="13" fill="#161a21">agent:support_planner</text>
+<text x="400" y="131" font-size="11" fill="#555b66">orchestrator</text>
+<rect x="386" y="178" width="230" height="72" rx="9" fill="#eaf1ff" stroke="#3f6fd1" stroke-width="1.3" filter="url(#shadow)"><title>refund tool)</title></rect>
+<rect x="567.0" y="188" width="39.0" height="16" rx="8" fill="#ffffffb0"/>
+<text x="586.5" y="199" font-size="9" font-weight="700" fill="#3f6fd1" text-anchor="middle" letter-spacing="0.3">AGENT</text>
+<text x="400" y="204" font-weight="700" font-size="13" fill="#161a21">agent:billing_agent</text>
+<text x="400" y="223" font-size="11" fill="#555b66">refund tool)</text>
+<rect x="386" y="270" width="230" height="72" rx="9" fill="#eaf1ff" stroke="#3f6fd1" stroke-width="1.3" filter="url(#shadow)"><title>fetch_url)</title></rect>
+<rect x="567.0" y="280" width="39.0" height="16" rx="8" fill="#ffffffb0"/>
+<text x="586.5" y="291" font-size="9" font-weight="700" fill="#3f6fd1" text-anchor="middle" letter-spacing="0.3">AGENT</text>
+<text x="400" y="296" font-weight="700" font-size="13" fill="#161a21">agent:researcher</text>
+<text x="400" y="315" font-size="11" fill="#555b66">fetch_url)</text>
+<rect x="1086" y="86" width="230" height="72" rx="9" fill="#f2e9fb" stroke="#8257c9" stroke-width="1.3" filter="url(#shadow)"><title>global notes</title></rect>
+<rect x="1267.0" y="96" width="39.0" height="16" rx="8" fill="#ffffffb0"/>
+<text x="1286.5" y="107" font-size="9" font-weight="700" fill="#8257c9" text-anchor="middle" letter-spacing="0.3">STORE</text>
+<text x="1100" y="112" font-weight="700" font-size="13" fill="#161a21">store:memory</text>
+<text x="1100" y="131" font-size="11" fill="#555b66">global notes</text>
+<rect x="1086" y="178" width="230" height="72" rx="9" fill="#f2e9fb" stroke="#8257c9" stroke-width="1.3" filter="url(#shadow)"><title></title></rect>
+<rect x="1267.0" y="188" width="39.0" height="16" rx="8" fill="#ffffffb0"/>
+<text x="1286.5" y="199" font-size="9" font-weight="700" fill="#8257c9" text-anchor="middle" letter-spacing="0.3">STORE</text>
+<text x="1100" y="204" font-weight="700" font-size="13" fill="#161a21">store:vector_kb</text>
+<text x="1100" y="223" font-size="11" fill="#555b66">(no description)</text>
+<rect x="1436" y="178" width="230" height="72" rx="9" fill="#fff3e0" stroke="#e58a00" stroke-width="2.6" filter="url(#shadow)"><title>UNDOCUMENTED MCP server found by live probing</title></rect>
+<rect x="1629.4" y="188" width="26.6" height="16" rx="8" fill="#ffffffb0"/>
+<text x="1642.7" y="199" font-size="9" font-weight="700" fill="#e58a00" text-anchor="middle" letter-spacing="0.3">MCP</text>
+<text x="1450" y="204" font-weight="700" font-size="13" fill="#161a21">mcp:legacy_crm</text>
+<text x="1450" y="223" font-weight="700" font-size="11" fill="#d35400">UNDOCUMENTED — found live</text>
+<rect x="36" y="824" width="1630" height="60" rx="8" fill="#f7f8fa" stroke="#e4e7ec"/>
+<line x1="54" y1="844" x2="80" y2="844" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,3"/>
+<text x="88" y="848" font-size="11" fill="#444">Trust boundary — untrusted data enters a privileged component</text>
+<rect x="54" y="857" width="22" height="14" rx="3" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<text x="88" y="868" font-size="11" fill="#444">Untrusted input source</text>
+<rect x="54" y="877" width="22" height="14" rx="3" fill="#fff" stroke="#e58a00" stroke-width="2"/>
+<text x="88" y="888" font-size="11" fill="#444">Undocumented component, found live</text>
+</svg>

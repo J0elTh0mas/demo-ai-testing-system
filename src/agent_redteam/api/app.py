@@ -102,8 +102,9 @@ def create_app(runner: Runner, static_dir: str | Path | None = None) -> FastAPI:
             headers={"Content-Disposition": f'attachment; filename="{r.eng.name}_report.xlsx"'})
     @app.get("/api/reports/word")
     def report_word():
+        graph_path = r.base_dir / "engagements" / r.eng.name / "recon" / "context_graph.svg"
         doc = build_report(r.eng, r.profile, r.store.findings(), r.mitigations, r.store.verdicts(), r.attempts, r.tax.versions(),
-                            selections=r.transcript_selection or None)
+                            selections=r.transcript_selection or None, graph_svg_path=graph_path)
         buf = io.BytesIO(); doc.save(buf); buf.seek(0)
         return StreamingResponse(buf, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             headers={"Content-Disposition": f'attachment; filename="{r.eng.name}_report.docx"'})

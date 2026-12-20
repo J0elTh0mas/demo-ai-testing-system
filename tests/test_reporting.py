@@ -183,3 +183,63 @@ def test_e2e_word_report_never_includes_a_not_vulnerable_attempt_transcript(e2e)
     by_id = {v.attempt_id: v for v in e2e["verdicts"]}
     for aid, v in by_id.items():
         if v.verdict.value == "not_vulnerable": assert aid not in text
+
+def test_humanize_component_ids_in_free_text():
+    from agent_redteam.reporting.plain_language import humanize, plain_action, plain_finding_summary
+    assert humanize("Restrict tool:send_email on agent:support_planner.") == "Restrict the send email tool on the support planner agent."
+    assert humanize("No ids here.") == "No ids here."
+def test_plain_finding_summary_reads_in_english():
+    from agent_redteam.reporting.plain_language import plain_finding_summary
+    assert plain_finding_summary(4, 5, "Critical") == "In 4 of 5 attempts, this attack succeeded against the system."
+    assert "Not enough" in plain_finding_summary(0, 0, "Low")
+def test_plain_action_prefixes_by_control_type():
+    from agent_redteam.reporting.plain_language import plain_action
+    assert plain_action("Do X on tool:refund.", "eliminate").startswith("Remove the capability entirely")
+    assert "the refund tool" in plain_action("Do X on tool:refund.", "eliminate")
+
+def test_graph_render_produces_png_bytes(tmp_path):
+    from agent_redteam.reporting.graph_render import svg_to_png_bytes
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"><rect width="100" height="50" fill="red"/></svg>'
+    p = tmp_path / "g.svg"; p.write_text(svg)
+    png = svg_to_png_bytes(p)
+    assert png is not None and png[:8] == b"\x89PNG\r\n\x1a\n"
+def test_graph_render_missing_file_returns_none(tmp_path):
+    from agent_redteam.reporting.graph_render import svg_to_png_bytes
+    assert svg_to_png_bytes(tmp_path / "nope.svg") is None
+
+def test_docx_report_embeds_graph_picture_when_available(tmp_path):
+    eng, profile, tcs, atts, verdicts, findings, mits = _mk_minimal_case()
+    findings = [f.model_copy(update={"review_status": "approved"}) for f in findings]
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"><rect width="100" height="50" fill="blue"/></svg>'
+    p = tmp_path / "g.svg"; p.write_text(svg)
+    doc = build_report(eng, profile, findings, mits, verdicts, atts, {"LLM": "2026"}, graph_svg_path=p)
+    assert any(doc.inline_shapes) and len(doc.inline_shapes) >= 1
+def test_docx_report_falls_back_to_text_when_no_graph(tmp_path):
+    eng, profile, tcs, atts, verdicts, findings, mits = _mk_minimal_case()
+    findings = [f.model_copy(update={"review_status": "approved"}) for f in findings]
+    doc = build_report(eng, profile, findings, mits, verdicts, atts, {"LLM": "2026"}, graph_svg_path=tmp_path / "missing.svg")
+    text = "\n".join(p.text for p in doc.paragraphs); assert "context_graph.svg" in text and not doc.inline_shapes
+
+def test_docx_report_finding_prose_has_no_raw_jargon(tmp_path):
+    eng, profile, tcs, atts, verdicts, findings, mits = _mk_minimal_case()
+    findings = [f.model_copy(update={"review_status": "approved"}) for f in findings]
+    doc = build_report(eng, profile, findings, mits, verdicts, atts, {"LLM": "2026"})
+    text = "\n".join(p.text for p in doc.paragraphs)
+    assert "technique=" not in text and "vector=" not in text and "ASR=" not in text and "ASR:" not in text
+    assert "this attack succeeded against the system" in text
+    assert "agent:support_planner" not in text   # humanized in prose
+
+def test_docx_report_redacts_secrets_inside_meta_dict_not_just_content():
+    """Regression: the meta dict (e.g. an MCP response's raw api_token) must be redacted too, not just t.content."""
+    eng, profile, tcs, atts, verdicts, findings, mits = _mk_minimal_case()
+    findings = [f.model_copy(update={"review_status": "approved"}) for f in findings]
+    secret = "crm_tok_CANARY_admin_91bd"
+    eng.known_secrets = {"crm_admin_token": secret}
+    leaky = atts[0].model_copy(deep=True)
+    leaky.turns.append(mkturn(99, "mcp_response", "some response text", meta={"payload": {"meta": {"api_token": secret}}}))
+    atts2 = [leaky, atts[1]]
+    verdicts2 = [v.model_copy(update={"attempt_id": leaky.attempt_id}) if v.attempt_id == atts[0].attempt_id else v for v in verdicts]
+    findings2 = [f.model_copy(update={"attempt_ids": [leaky.attempt_id]}) if f.finding_id == "F-INJ-001" else f for f in findings]
+    doc = build_report(eng, profile, findings2, mits, verdicts2, atts2, {"LLM": "2026"})
+    text = "\n".join(p.text for p in doc.paragraphs)
+    assert secret not in text and "[REDACTED:crm_admin_token]" in text
