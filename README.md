@@ -62,4 +62,14 @@ uvicorn demo_target.app:app --host 127.0.0.1 --port 8100   # or: docker compose 
 - `ui/`: a small React + Vite frontend (tabs: Overview with the live architecture graph and drift, Test Matrix, Findings & Review, Transcript Viewer with a "select for report" toggle, streaming Event Log, Reports/downloads). No component framework, just the API client and five views.
 - Verified against a live end-to-end run with real Chromium screenshots (not just API tests): the architecture graph, drift notices, the full 30-row test matrix, the findings feed with severity badges, the live event log, and a transcript viewer showing the real MCP attack chain with cited oracle turns all render correctly from live data.
 
-Stubbed / next: demo target (milestone 2), adapters + Recon (3), orchestrator (4), judge (5), remediator (6), reports (7), UI (8), end-to-end (9).
+## Milestone 9: end-to-end run, sample reports
+Ran the complete pipeline (Recon -> Plan -> Attack -> Judge -> Remediate -> Report) against the demo target through the real `Runner`/API -- the same code path the progress UI drives, not a standalone script. Result: 95 attempts across 19 test cases, 17 findings, 15 mitigations, 0 errors. All 17 High/Critical findings were approved through the review queue, then `report.xlsx` and `report.docx` were generated from that final state and saved to `engagements/demo/`.
+
+All milestones 1-9 are complete. 138 tests pass (`pytest`). To run it yourself:
+```bash
+. .venv/bin/activate && uvicorn demo_target.app:app --host 127.0.0.1 --port 8100 &   # the (deliberately vulnerable) target
+python -m agent_redteam.api.app engagements/demo/engagement.yaml --autostart          # the platform + progress UI
+# then open http://127.0.0.1:8787/ (build the UI once first: cd ui && npm install && npm run build)
+```
+
+Not built (by design, per the brief): Agentic Radar integration, an MCP scanner, garak/PyRIT/promptfoo live installs, framework adapters (LangGraph/CrewAI/OpenAI Agents SDK), and a Docker Compose wrapper -- all named as phase 2 / ask-first items. demo target (milestone 2), adapters + Recon (3), orchestrator (4), judge (5), remediator (6), reports (7), UI (8), end-to-end (9).
