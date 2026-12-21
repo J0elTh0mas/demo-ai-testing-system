@@ -9,6 +9,7 @@ export const api = {
   start: () => j("POST", "/api/run/start"),
   control: (a) => j("POST", `/api/control/${a}`),
   testMatrix: () => j("GET", "/api/test_matrix"),
+  attackStages: () => j("GET", "/api/attack_stages"),
   profile: () => j("GET", "/api/profile"),
   findings: () => j("GET", "/api/findings"),
   review: (id, body) => j("POST", `/api/findings/${id}/review`, body),

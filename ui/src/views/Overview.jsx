@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api.js";
 import { PHASES, useFlash } from "../App.jsx";
+import AttackStages from "./AttackStages.jsx";
 
 function PhaseTrack({ phaseIdx }) {
   return (
@@ -59,6 +60,7 @@ export default function Overview({ engagement, phaseIdx, isRunning }) {
           <StatTile label="Cost" value={`$${(engagement.budget?.cost_usd ?? 0).toFixed(2)}`} />
         </div>
       </div>
+      <AttackStages />
       {profile?.ready && (
         <div className="card">
           <h3>System context</h3>

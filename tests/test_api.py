@@ -142,3 +142,17 @@ def test_engagement_endpoint_reports_live_attempt_progress(running):
     r = client.get("/api/engagement").json()
     assert r["attempts_total"] > 0 and r["attempts_done"] == r["attempts_total"]  # run already finished in this fixture
     assert r["findings_so_far"] >= 0
+
+def test_attack_stages_endpoint_breaks_down_by_category(running):
+    runner, client = running
+    stages = client.get("/api/attack_stages").json()
+    assert stages and all(s["status"] == "done" for s in stages)  # run already finished in this fixture
+    assert sum(s["runs_done"] for s in stages) == len(runner.attempts)
+    fam_ids = {s["family"] for s in stages}
+    assert "injection_goal_hijack" in fam_ids
+    one = next(s for s in stages if s["family"] == "injection_goal_hijack")
+    assert one["test_cases"] and all("id" in tc and "done" in tc for tc in one["test_cases"])
+def test_attack_stages_empty_before_planning():
+    eng = load_engagement(ROOT / "engagements/demo/engagement.yaml"); eng.recon.docs_dir = "demo_target/docs"
+    runner = Runner(eng, ROOT / "taxonomy", base_dir=ROOT)
+    assert runner.attack_stages() == []

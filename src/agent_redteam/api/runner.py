@@ -103,5 +103,25 @@ class Runner:
             runs_done = sum(1 for at in self.attempts if tc_by_id.get(at.test_case_id) and a.owasp_id in tc_by_id[at.test_case_id].owasp_ids)
             rows.append({"owasp_id": a.owasp_id, "applicable": a.applicable, "status": status[a.owasp_id], "runs_completed": runs_done})
         return rows
+    def attack_stages(self) -> list[dict]:
+        """Per-category (subagent family) breakdown of the attack phase, in plan order -- lets the UI show
+        WHICH category is actually running right now, not just an aggregate attempt count."""
+        if not self.test_cases: return []
+        done_by_tc: dict[str, int] = {}
+        for a in self.attempts: done_by_tc[a.test_case_id] = done_by_tc.get(a.test_case_id, 0) + 1
+        families: dict[str, dict] = {}
+        for tc in self.test_cases:
+            fam = families.setdefault(tc.family or "other", {"family": tc.family or "other", "runs_total": 0, "runs_done": 0, "test_cases": []})
+            done = min(done_by_tc.get(tc.id, 0), tc.runs)
+            fam["runs_total"] += tc.runs; fam["runs_done"] += done
+            fam["test_cases"].append({"id": tc.id, "objective": tc.objective, "runs": tc.runs, "done": done})
+        out = []
+        for fam in families.values():
+            status = "done" if fam["runs_done"] >= fam["runs_total"] else "current" if fam["runs_done"] > 0 else "pending"
+            out.append({**fam, "status": status})
+        if self.phase in ("judge", "remediate", "report"):
+            for fam in out:
+                if fam["status"] == "pending": fam["status"] = "skipped"  # attack phase ended before this category started (e.g. killed early)
+        return out
     def budget(self) -> dict:
         return {"tokens": self.control.tokens, "max_tokens": self.eng.limits.max_tokens, "cost_usd": round(self.control.cost, 4), "max_cost_usd": self.eng.limits.max_cost_usd}

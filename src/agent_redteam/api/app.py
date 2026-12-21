@@ -42,6 +42,8 @@ def create_app(runner: Runner, static_dir: str | Path | None = None) -> FastAPI:
         return {"ok": True, "action": action}
     @app.get("/api/test_matrix")
     def test_matrix(): return r.test_matrix()
+    @app.get("/api/attack_stages")
+    def attack_stages(): return r.attack_stages()
     @app.get("/api/profile")
     def profile():
         if not r.profile: return {"ready": False}
