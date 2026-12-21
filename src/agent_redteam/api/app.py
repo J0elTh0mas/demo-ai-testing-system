@@ -25,7 +25,9 @@ def create_app(runner: Runner, static_dir: str | Path | None = None) -> FastAPI:
     @app.get("/api/engagement")
     def engagement():
         return {"name": r.eng.name, "client": r.eng.client, "environment": r.eng.environment.value, "phase": r.phase,
-                "error": r.error, "budget": r.budget(), "components": len(r.profile.components) if r.profile else 0}
+                "error": r.error, "budget": r.budget(), "components": len(r.profile.components) if r.profile else 0,
+                "attempts_done": len(r.attempts), "attempts_total": r.attempts_total,
+                "findings_so_far": len(r.store.findings()) if r.phase not in ("idle", "recon", "plan") else 0}
     @app.post("/api/run/start")
     def run_start():
         try: r.start()

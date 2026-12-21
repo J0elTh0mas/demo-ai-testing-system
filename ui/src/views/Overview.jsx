@@ -1,12 +1,39 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api.js";
-const PHASES = ["recon", "plan", "attack", "judge", "remediate", "report"];
+import { PHASES, useFlash } from "../App.jsx";
 
-export default function Overview({ engagement }) {
+function PhaseTrack({ phaseIdx }) {
+  return (
+    <div className="phase-track">
+      {PHASES.map((p, i) => {
+        const state = i < phaseIdx ? "done" : i === phaseIdx ? "current" : "pending";
+        return (
+          <div key={p} className={`phase-step ${state}`}>
+            {state === "current" ? <span className="spinner" /> : <span className="phase-dot" />}
+            {p}{state === "done" && " ✓"}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function StatTile({ label, value }) {
+  const flash = useFlash(value);
+  return (
+    <div className="stat-tile">
+      <div className="label">{label}</div>
+      <div className={`value ${flash ? "flash" : ""}`}>{value}</div>
+    </div>
+  );
+}
+
+export default function Overview({ engagement, phaseIdx, isRunning }) {
   const [profile, setProfile] = useState(null);
   useEffect(() => { const t = setInterval(() => api.profile().then(setProfile).catch(() => {}), 2000); api.profile().then(setProfile).catch(() => {}); return () => clearInterval(t); }, []);
   if (!engagement) return <div className="card">Loading…</div>;
-  const idx = PHASES.indexOf(engagement.phase);
+  const done = engagement.attempts_done || 0, total = engagement.attempts_total || 0;
+  const pct = total ? Math.round((100 * done) / total) : 0;
   return (
     <div>
       <div className="card">
@@ -16,8 +43,20 @@ export default function Overview({ engagement }) {
       </div>
       <div className="card">
         <h3>Phase progress</h3>
-        <div style={{ display: "flex", gap: 8 }}>
-          {PHASES.map((p, i) => <span key={p} className="badge" style={{ background: i <= idx ? "#1f2733" : "transparent", color: i <= idx ? "var(--accent)" : "var(--muted)", border: "1px solid var(--border)" }}>{p}</span>)}
+        <PhaseTrack phaseIdx={phaseIdx} />
+        {total > 0 && (
+          <div className="progress-wrap">
+            <div className="progress-head">
+              <span style={{ color: "var(--muted)" }}>Attack phase attempts</span>
+              <span className="num">{done} / {total}</span>
+            </div>
+            <div className="progress-bar"><div className={`fill ${isRunning && pct < 100 ? "animated" : ""}`} style={{ width: pct + "%" }} /></div>
+          </div>
+        )}
+        <div className="stat-row">
+          <StatTile label="Attempts completed" value={done} />
+          <StatTile label="Findings so far" value={engagement.findings_so_far ?? 0} />
+          <StatTile label="Cost" value={`$${(engagement.budget?.cost_usd ?? 0).toFixed(2)}`} />
         </div>
       </div>
       {profile?.ready && (

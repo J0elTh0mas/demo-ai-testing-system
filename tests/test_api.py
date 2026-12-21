@@ -136,3 +136,9 @@ def test_runner_review_property_tracks_store_reassignment():
     runner.store = new_store
     assert runner.review.store is new_store
     assert len(runner.review.reportable()) == 1
+
+def test_engagement_endpoint_reports_live_attempt_progress(running):
+    runner, client = running
+    r = client.get("/api/engagement").json()
+    assert r["attempts_total"] > 0 and r["attempts_done"] == r["attempts_total"]  # run already finished in this fixture
+    assert r["findings_so_far"] >= 0

@@ -36,6 +36,7 @@ class Runner:
         self.profile: ContextProfile | None = None
         self.test_cases: list[TestCase] = []
         self.attempts: list[Attempt] = []
+        self.attempts_total = 0
         self.mitigations: list[Mitigation] = []
         self.transcript_selection: dict[str, list[str]] = {}
         self.phase = "idle"; self.error: str | None = None
@@ -65,8 +66,10 @@ class Runner:
             reg = SourceRegistry.build([BuiltinSource()])
             orch = Orchestrator(self.eng, self.gate, self.control, self.bus, self.store, reg, adapter, planter, http_client=self.http)
             test_cases = orch.plan(self.profile); self.test_cases = test_cases
+            self.attempts_total = sum(tc.runs for tc in test_cases)
             self._set_phase("attack")
-            self.attempts = orch.run(self.profile, test_cases, evidence_dir=self.evidence_dir)
+            self.attempts = []
+            orch.run(self.profile, test_cases, evidence_dir=self.evidence_dir, on_attempt=self.attempts.append)
             self._set_phase("judge")
             by_tc: dict[str, list[Attempt]] = {}
             for a in self.attempts: by_tc.setdefault(a.test_case_id, []).append(a)

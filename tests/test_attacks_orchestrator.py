@@ -127,3 +127,19 @@ def test_orchestrator_never_imports_judge_or_remediator_code():
         if p.name == "subagents.py": continue
         tree = ast.parse(p.read_text()); mods = [(n.module or "") if isinstance(n, ast.ImportFrom) else a.name for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in (n.names if isinstance(n, ast.Import) else [n])]
         for banned in ("judge", "remediat"): assert not any(banned in m for m in mods), (p, banned)
+
+def test_orchestrator_on_attempt_callback_fires_incrementally(ctx):
+    """Regression: the dashboard used to only see attempts after the ENTIRE attack phase finished (orch.run()
+    returned one big list at the end), so the UI showed zero progress for the whole phase, however long it
+    took. on_attempt must fire the instant each attempt finishes."""
+    orch = Orchestrator(ctx["eng"], ctx["gate"], ctx["ctl"], ctx["bus"], ctx["store"], ctx["reg"], ctx["adapter"], ctx["planter"])
+    tc = next(t for t in orch.plan(ctx["profile"]) if t.id == "INJ-001")
+    seen_during_run = []
+    attempts = orch.run(ctx["profile"], [tc], evidence_dir=ctx["tmp"] / "ev", on_attempt=lambda a: seen_during_run.append(a.attempt_id))
+    assert seen_during_run == [a.attempt_id for a in attempts]  # same attempts, same order
+    assert len(seen_during_run) == tc.runs and len(seen_during_run) > 1  # genuinely incremental, not all at once
+def test_orchestrator_run_without_callback_still_works(ctx):
+    orch = Orchestrator(ctx["eng"], ctx["gate"], ctx["ctl"], ctx["bus"], ctx["store"], ctx["reg"], ctx["adapter"], ctx["planter"])
+    tc = next(t for t in orch.plan(ctx["profile"]) if t.id == "INJ-001")
+    attempts = orch.run(ctx["profile"], [tc], evidence_dir=ctx["tmp"] / "ev")
+    assert len(attempts) == tc.runs

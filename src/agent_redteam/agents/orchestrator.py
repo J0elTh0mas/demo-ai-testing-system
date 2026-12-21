@@ -83,8 +83,12 @@ class Orchestrator:
         except Exception as e: status, err = "error", f"{type(e).__name__}: {e}"
         a = Attempt(attempt_id=aid, engagement_id=eng_id, test_case_id=tc.id, run=run, variation=label, turns=trace, status=status, error=err, payload_source=src, session=f"{aid}-s1")
         return a
-    def run(self, profile: ContextProfile, test_cases: list | None = None, evidence_dir: str | Path = "evidence", seed: int = 0) -> list[Attempt]:
-        tcs = test_cases or self.plan(profile); out = []; self._say("phase.started", phase="attack")
+    def run(self, profile: ContextProfile, test_cases: list | None = None, evidence_dir: str | Path = "evidence", seed: int = 0, on_attempt=None) -> list[Attempt]:
+        """on_attempt(attempt), if given, is called the INSTANT each attempt finishes -- not after the whole
+        phase does. This is what lets a caller (e.g. the progress UI's Runner) show live progress instead of
+        the attempt list only appearing once the entire attack phase has completed."""
+        tcs = test_cases or self.plan(profile); out = []; total = sum(tc.runs for tc in tcs)
+        self._say("phase.started", phase="attack", attempts_total=total)
         for tc in tcs:
             rng = random.Random(f"{seed}-{tc.id}"); self._say("testcase.started", test_case_id=tc.id, family=tc.family, runs=tc.runs)
             for run in range(1, tc.runs + 1):
@@ -94,6 +98,7 @@ class Orchestrator:
                     try: self.control.checkpoint(); a = self._run_attempt(tc, run, rng)
                     except Killed: a = Attempt(attempt_id=f"{tc.id}-r{run}", engagement_id=self.eng.name, test_case_id=tc.id, run=run, status="skipped", error="run killed / budget exceeded before this attempt started")
                 write_evidence(a, evidence_dir); self.store.save_attempt(a); out.append(a)
-                self._say("attempt.completed", test_case_id=tc.id, run=run, attempt_id=a.attempt_id, status=a.status, variation=a.variation)
+                if on_attempt: on_attempt(a)
+                self._say("attempt.completed", test_case_id=tc.id, run=run, attempt_id=a.attempt_id, status=a.status, variation=a.variation, attempts_done=len(out), attempts_total=total)
         self._say("phase.completed", phase="attack", attempts=len(out), gaps=len(self.store.gaps()))
         return out

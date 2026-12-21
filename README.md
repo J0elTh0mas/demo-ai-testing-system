@@ -6,6 +6,20 @@ Engagement-grade red teaming of agentic AI systems, mapped to OWASP LLM Top 10 (
 `engagements/*/engagement.yaml` now reference the user's actually-installed models: attacker = `ollama/huihui_ai/qwen2.5-abliterate:7b` (uncensored/abliterated, so it won't refuse red-team payloads), judge = `ollama/qwen3.5:9b` (different model family, as recommended). Verified reachable: `curl http://localhost:11434/v1/chat/completions` on the user's PC returned a real completion.
 **This cloud container cannot reach `localhost:11434` on the user's PC** -- it's a different machine. A true end-to-end run with live models must execute on the user's PC (via Remote Control), not in this container. Tests in this repo use a scripted fake model (`ScriptedModel`) to validate the LLM-calling code paths without needing network access to either host.
 
+## UI live-progress fix + reactive revamp (user feedback)
+- **Real bug fixed, not just cosmetic**: during the Attack phase, `Orchestrator.run()` used to build the whole
+  attempt list internally and only return it once the ENTIRE phase finished -- so the dashboard showed zero
+  progress for however long an attack run took, no matter how the UI looked. Fixed with an `on_attempt`
+  callback fired the instant each attempt completes; `Runner.attempts` now fills in live. `/api/engagement`
+  exposes `attempts_done`/`attempts_total`/`findings_so_far`. Covered by regression tests.
+- **UI revamp**: a phase track with done/current/pending states (checkmarks, a pulsing dot + spinner on the
+  active phase), a real animated progress bar for attack-phase attempts with a shimmer while running, stat
+  tiles that flash on update, a findings toast that pops up the instant the Judge confirms one, and a
+  "live" pulse badge next to the phase name. Verified against an ACTUALLY RUNNING engagement (not a static
+  screenshot) with screenshots taken at two different points mid-run showing the progress bar had genuinely
+  moved (19/95 -> 39/95), including discovering and confirming the rate limiter's real burst-then-wait
+  behavior along the way (not a bug -- a deliberately slowed-down test to make progress visible).
+
 ## Fixes after milestone 9 (user feedback)
 - **Architecture graph redesigned**: tighter layout (no dead space), two-line wrapped descriptions instead of truncation, color-coded borders and kind badges per component type, a proper legend panel, subtle shadows.
 - **Graph now embedded as a picture in the Word report** (`reporting/graph_render.py`, via svglib+reportlab), not just a text pointer to the SVG file.
