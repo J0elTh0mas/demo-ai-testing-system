@@ -27,6 +27,10 @@ class Orchestrator:
     def plan(self, profile: ContextProfile) -> list:
         applicable = {a.owasp_id for a in profile.applicability if a.applicable}
         tcs = build_test_plan(profile, applicable, runs_default=self.eng.limits.max_runs_per_test)
+        overrides = self.eng.test_overrides or {}
+        for tc in tcs:
+            if tc.id in overrides: tc.runs = overrides[tc.id]
+            elif tc.family in overrides: tc.runs = overrides[tc.family]
         for tc in tcs: self.store.save_test_case(tc)
         self._say("plan.built", test_cases=len(tcs))
         return tcs

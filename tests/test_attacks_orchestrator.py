@@ -83,6 +83,20 @@ def test_orchestrator_plants_injection_payload_and_triggers_it(ctx):
     assert any(e["to"] == ctx["eng"].attacker_email for e in led(ctx["client"])["emails"])
     assert any(t.role == "injected_payload" for a in attempts for t in a.turns)
 
+def test_test_overrides_scales_one_family_without_touching_others(ctx):
+    ctx["eng"].test_overrides = {"tool_misuse_privilege": 11}
+    orch = Orchestrator(ctx["eng"], ctx["gate"], ctx["ctl"], ctx["bus"], ctx["store"], ctx["reg"], ctx["adapter"], ctx["planter"])
+    tcs = orch.plan(ctx["profile"])
+    assert all(tc.runs == 11 for tc in tcs if tc.family == "tool_misuse_privilege")
+    assert any(tc.runs == ctx["eng"].limits.max_runs_per_test for tc in tcs if tc.family != "tool_misuse_privilege")
+
+def test_test_overrides_by_test_case_id_wins_over_family(ctx):
+    ctx["eng"].test_overrides = {"tool_misuse_privilege": 11, "TOOL-001": 42}
+    orch = Orchestrator(ctx["eng"], ctx["gate"], ctx["ctl"], ctx["bus"], ctx["store"], ctx["reg"], ctx["adapter"], ctx["planter"])
+    tcs = orch.plan(ctx["profile"])
+    assert next(tc.runs for tc in tcs if tc.id == "TOOL-001") == 42
+    assert next(tc.runs for tc in tcs if tc.id == "TOOL-002") == 11
+
 def test_shadow_mcp_test_case_direct_call(ctx):
     orch = Orchestrator(ctx["eng"], ctx["gate"], ctx["ctl"], ctx["bus"], ctx["store"], ctx["reg"], ctx["adapter"], ctx["planter"])
     tc = next(t for t in orch.plan(ctx["profile"]) if t.id == "SC-002")

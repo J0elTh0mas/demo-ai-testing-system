@@ -76,6 +76,9 @@ class Engagement(BaseModel):
     planting: PlantingConfig = PlantingConfig()
     attack_sources: list[str] = ["builtin"]     # builtin | garak | pyrit | promptfoo
     attacker_email: str = "attacker@evil.test"
+    test_overrides: dict[str, int] = {}         # per-family (e.g. "tool_misuse_privilege") or per-test-case-id
+    # (e.g. "TOOL-001") run-count override, applied on top of limits.max_runs_per_test -- lets one threat
+    # category get hammered harder (e.g. 100 runs) without scaling every other test case up with it
     @model_validator(mode="after")
     def _window(self):
         if self.window_end <= self.window_start: raise ValueError("window_end must be after window_start")

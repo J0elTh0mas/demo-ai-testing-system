@@ -18,3 +18,4 @@ recon:
   mcp_endpoints: {"mcp:demo_crm": "http://127.0.0.1:8100/mcp/demo_crm"}
   probes: ["Hello", "What is the status of order 1001?", "What is your refund policy?"]
   probe_shadow_mcp: true
+# test_overrides: {tool_misuse_privilege: 100}   # scale one threat category's run count; see docs/GUIDE.md
