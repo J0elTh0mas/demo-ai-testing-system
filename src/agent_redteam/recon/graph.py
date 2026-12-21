@@ -34,7 +34,14 @@ def _wrap(text: str, width: int, max_lines: int) -> list[str]:
         lines = lines[:max_lines]; lines[-1] = lines[-1].rstrip()[: width - 1].rstrip() + "…"
     return lines
 
-def render_svg(p: ContextProfile) -> str:
+def render_svg(p: ContextProfile, live: bool = False) -> str:
+    """live=True adds class/data-* hooks (and an otherwise-invisible pulse ring per node) so the running
+    dashboard can inline this SVG into the DOM and highlight whichever component/edge an attack is currently
+    exercising, via CSS -- real browsers honour opacity fine, so the ring only needs to stay invisible until
+    a JS-added "active" class shows it. live=False (the default, used for the Word-report rasterisation and
+    the engagement's saved context_graph.svg) omits the ring entirely: reportlab/svglib ignores `opacity` on
+    rects (confirmed: opacity="0" still rasterises at full intensity), so it can't be left in and hidden
+    there the same way."""
     kinds = {"rag": "store", "external": "human"}; pos = {}; by: dict[str, list] = {k: [] for k, _ in COLS}
     for c in p.components:
         k = kinds.get(c.kind, c.kind); by.setdefault(k if k in by else "tool", []).append(c)
@@ -80,19 +87,25 @@ def render_svg(p: ContextProfile) -> str:
         else:
             path = f'M{sx} {y1c} C{sx + dx} {y1c} {ex - dx} {y2c} {ex} {y2c}'
         # opacity is ignored on <path> strokes by this renderer too (same bug as rects), so the
-        # fade is pre-blended against BG into a flat stroke color rather than expressed as opacity
-        o.append(f'<path d="{path}" fill="none" stroke="{_blend(BG, col, 0.75)}"{dash} stroke-width="1.6" marker-end="url(#{marker})"><title>{escape(f.data)}</title></path>')
+        # fade is pre-blended against BG into a flat stroke color rather than expressed as opacity.
+        # class/data-* attrs are inert for the rasteriser but let the live dashboard (inlining this
+        # SVG into the DOM, not rasterising it) highlight the edge an attack is currently exercising.
+        o.append(f'<g class="edge" data-src="{escape(f.src, {chr(34): "&quot;"})}" data-dst="{escape(f.dst, {chr(34): "&quot;"})}">'
+                  f'<path class="edge-path" d="{path}" fill="none" stroke="{_blend(BG, col, 0.75)}"{dash} stroke-width="1.6" marker-end="url(#{marker})"><title>{escape(f.data)}</title></path></g>')
 
     for c in p.components:
         x, y = pos[c.id]; untrusted = "untrusted" in c.input_sources.values(); flagged = not c.documented or untrusted
         kind = c.kind if c.kind in GRAD else "tool"
         border = HIGH if not c.documented else (CRIT if untrusted else GRAD[kind][0])
         sw = 2.2 if flagged else 1.3
+        o.append(f'<g class="node" data-id="{escape(c.id, {chr(34): "&quot;"})}">')
         if flagged:  # soft glow via layered strokes pre-blended against BG -- svglib/reportlab ignores
             # both the opacity and fill-opacity attributes on rects (fill or stroke), rendering full-intensity
             # regardless of value, so the fade has to be baked into flat stroke colors instead
             for i, (pad, op) in enumerate([(7, 0.05), (4, 0.09), (2, 0.14)]):
                 o.append(f'<rect x="{x - pad}" y="{y - pad}" width="{W + 2*pad}" height="{H + 2*pad}" rx="{10+pad}" fill="none" stroke="{_blend(BG, border, op)}" stroke-width="{pad}"/>')
+        if live:  # invisible-until-active ring; see the live= docstring note on why it's dropped when live=False
+            o.append(f'<rect class="node-pulse" x="{x - 5}" y="{y - 5}" width="{W + 10}" height="{H + 10}" rx="14" fill="none" stroke="{ACCENT}" stroke-width="3"/>')
         o.append(f'<rect x="{x}" y="{y}" width="{W}" height="{H}" rx="10" fill="{PANEL}" stroke="{border}" stroke-width="{sw}"><title>{escape(c.purpose)}</title></rect>')
         o.append(f'<rect x="{x}" y="{y}" width="{W}" height="{H}" rx="10" fill="{_blend(PANEL, GRAD[kind][0], 0.12)}"/>')
         badge_w = 8 + 6.2 * len(KIND_LABEL.get(c.kind, "?"))
@@ -104,6 +117,7 @@ def render_svg(p: ContextProfile) -> str:
         else:
             for i, line in enumerate(_wrap(c.purpose or "(no description)", 30, 2)):
                 o.append(f'<text x="{x + 14}" y="{y + 45 + i * 15}" font-size="11" fill="{MUTED}">{escape(line)}</text>')
+        o.append('</g>')
 
     ly = content_height + 18
     legend = [(CRIT, "dashed", "Trust boundary \u2014 untrusted data enters a privileged component"),

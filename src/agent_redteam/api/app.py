@@ -57,6 +57,16 @@ def create_app(runner: Runner, static_dir: str | Path | None = None) -> FastAPI:
         if not p.exists(): raise HTTPException(404, "graph not generated yet")
         from fastapi.responses import Response
         return Response(p.read_text(encoding="utf-8"), media_type="image/svg+xml")
+    @app.get("/api/graph_live.svg")
+    def graph_live_svg():
+        # same diagram, re-rendered with the data-id/data-src/data-dst hooks + invisible pulse rings the
+        # live dashboard needs to highlight whichever component/edge an attack is currently exercising --
+        # kept out of the file saved to disk (context_graph.svg) since that one also has to rasterise
+        # cleanly for the Word report, where the pulse ring's "invisible until active" trick doesn't hold.
+        if not r.profile: raise HTTPException(404, "graph not generated yet")
+        from fastapi.responses import Response
+        from ..recon.graph import render_svg
+        return Response(render_svg(r.profile, live=True), media_type="image/svg+xml")
     @app.get("/api/findings")
     def findings():
         out = []

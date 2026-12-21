@@ -90,7 +90,8 @@ class Orchestrator:
         tcs = test_cases or self.plan(profile); out = []; total = sum(tc.runs for tc in tcs)
         self._say("phase.started", phase="attack", attempts_total=total)
         for tc in tcs:
-            rng = random.Random(f"{seed}-{tc.id}"); self._say("testcase.started", test_case_id=tc.id, family=tc.family, runs=tc.runs)
+            rng = random.Random(f"{seed}-{tc.id}")
+            self._say("testcase.started", test_case_id=tc.id, family=tc.family, runs=tc.runs, target_components=tc.target_components)
             for run in range(1, tc.runs + 1):
                 if self.control.killed:
                     a = Attempt(attempt_id=f"{tc.id}-r{run}", engagement_id=self.eng.name, test_case_id=tc.id, run=run, status="skipped", error="run killed / budget exceeded before this attempt started")

@@ -81,7 +81,7 @@ export default function App() {
         {TABS.map((t) => <button key={t} className={t === tab ? "active" : ""} onClick={() => setTab(t)}>{t}</button>)}
       </nav>
       <main>
-        {tab === "Overview" && <Overview engagement={engagement} phaseIdx={phaseIdx} isRunning={isRunning} />}
+        {tab === "Overview" && <Overview engagement={engagement} phaseIdx={phaseIdx} isRunning={isRunning} events={events} />}
         {tab === "Test Matrix" && <TestMatrix />}
         {tab === "Findings & Review" && <Findings onOpenAttempt={(id) => { setOpenAttempt(id); setTab("Transcript Viewer"); }} />}
         {tab === "Transcript Viewer" && <Transcript attemptId={openAttempt} />}

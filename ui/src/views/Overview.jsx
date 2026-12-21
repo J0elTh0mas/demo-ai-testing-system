@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { api } from "../api.js";
 import { PHASES, useFlash } from "../App.jsx";
 import AttackStages from "./AttackStages.jsx";
+import ArchitectureGraph from "./ArchitectureGraph.jsx";
 
 function PhaseTrack({ phaseIdx }) {
   return (
@@ -29,7 +30,7 @@ function StatTile({ label, value }) {
   );
 }
 
-export default function Overview({ engagement, phaseIdx, isRunning }) {
+export default function Overview({ engagement, phaseIdx, isRunning, events }) {
   const [profile, setProfile] = useState(null);
   useEffect(() => { const t = setInterval(() => api.profile().then(setProfile).catch(() => {}), 2000); api.profile().then(setProfile).catch(() => {}); return () => clearInterval(t); }, []);
   if (!engagement) return <div className="card">Loading…</div>;
@@ -67,7 +68,7 @@ export default function Overview({ engagement, phaseIdx, isRunning }) {
           <p>{profile.business_purpose || "(not documented)"}</p>
           <p>{profile.components.length} components, {profile.flows.length} flows</p>
           {profile.drift.length > 0 && (<><b>Drift found vs. documentation:</b><ul>{profile.drift.map((d, i) => <li key={i}>{d}</li>)}</ul></>)}
-          <img src="/api/graph.svg" alt="architecture graph" style={{ maxWidth: "100%", background: "#fff", borderRadius: 6 }} onError={(e) => (e.target.style.display = "none")} />
+          <ArchitectureGraph events={events} ready={!!profile?.ready} phase={engagement.phase} />
         </div>
       )}
     </div>
