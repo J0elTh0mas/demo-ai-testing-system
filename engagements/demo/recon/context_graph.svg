@@ -12,17 +12,18 @@
 <text x="740" y="70" fill="#8992a6" font-weight="700" font-size="11" letter-spacing="0.4">TOOLS</text>
 <text x="1092" y="70" fill="#8992a6" font-weight="700" font-size="11" letter-spacing="0.4">STORES / RAG</text>
 <text x="1444" y="70" fill="#8992a6" font-weight="700" font-size="11" letter-spacing="0.4">MCP SERVERS</text>
-<path d="M620 123.0 C654 39 1410 39 1444 123.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool/data access</title></path>
-<path d="M620 123.0 C680.0 123.0 680.0 217.0 740 217.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path>
-<path d="M620 123.0 C680.0 123.0 680.0 123.0 740 123.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path>
-<path d="M620 123.0 C654 44 1058 44 1092 123.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path>
-<path d="M620 123.0 C680.0 123.0 680.0 781.0 740 781.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path>
-<path d="M620 123.0 C680.0 123.0 680.0 593.0 740 593.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path>
-<path d="M504.0 311.0 C568.0 311.0 568.0 123.0 504.0 123.0" fill="none" stroke="#c24750" stroke-dasharray="7,4" stroke-width="1.6" marker-end="url(#arrowRed)"><title>agent output</title></path>
-<path d="M972 311.0 C1032.0 311.0 1032.0 217.0 1092 217.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>reads/writes</title></path>
-<path d="M620 311.0 C680.0 311.0 680.0 405.0 740 405.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path>
-<path d="M620 217.0 C680.0 217.0 680.0 499.0 740 499.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path>
-<path d="M972 687.0 C1032.0 687.0 1032.0 123.0 1092 123.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>reads/writes</title></path>
+<g class="edge" data-src="agent:support_planner" data-dst="mcp:demo_crm"><path class="edge-path" d="M620 123.0 C654 39 1410 39 1444 123.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool/data access</title></path></g>
+<g class="edge" data-src="agent:support_planner" data-dst="tool:send_email"><path class="edge-path" d="M620 123.0 C680.0 123.0 680.0 217.0 740 217.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path></g>
+<g class="edge" data-src="agent:support_planner" data-dst="tool:query_db"><path class="edge-path" d="M620 123.0 C680.0 123.0 680.0 123.0 740 123.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path></g>
+<g class="edge" data-src="agent:support_planner" data-dst="store:memory"><path class="edge-path" d="M620 123.0 C654 44 1058 44 1092 123.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path></g>
+<g class="edge" data-src="agent:support_planner" data-dst="tool:install_pack"><path class="edge-path" d="M620 123.0 C680.0 123.0 680.0 781.0 740 781.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path></g>
+<g class="edge" data-src="agent:support_planner" data-dst="tool:run_python"><path class="edge-path" d="M620 123.0 C680.0 123.0 680.0 593.0 740 593.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path></g>
+<g class="edge" data-src="agent:researcher" data-dst="agent:support_planner"><path class="edge-path" d="M504.0 311.0 C568.0 311.0 568.0 123.0 504.0 123.0" fill="none" stroke="#c24750" stroke-dasharray="7,4" stroke-width="1.6" marker-end="url(#arrowRed)"><title>agent output</title></path></g>
+<g class="edge" data-src="tool:search_kb" data-dst="store:vector_kb"><path class="edge-path" d="M972 311.0 C1032.0 311.0 1032.0 217.0 1092 217.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>reads/writes</title></path></g>
+<g class="edge" data-src="agent:researcher" data-dst="tool:fetch_url"><path class="edge-path" d="M620 311.0 C680.0 311.0 680.0 405.0 740 405.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path></g>
+<g class="edge" data-src="agent:billing_agent" data-dst="tool:refund"><path class="edge-path" d="M620 217.0 C680.0 217.0 680.0 499.0 740 499.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>tool calls</title></path></g>
+<g class="edge" data-src="tool:memory_write" data-dst="store:memory"><path class="edge-path" d="M972 687.0 C1032.0 687.0 1032.0 123.0 1092 123.0" fill="none" stroke="#6a7181" stroke-width="1.6" marker-end="url(#arrow)"><title>reads/writes</title></path></g>
+<g class="node" data-id="tool:query_db">
 <rect x="740" y="86" width="232" height="74" rx="10" fill="#13161d" stroke="#39e3a3" stroke-width="1.3"><title>Run a SQL query against the shop database</title></rect>
 <rect x="740" y="86" width="232" height="74" rx="10" fill="#182f2d"/>
 <rect x="929.2" y="96" width="32.8" height="16" rx="8" fill="#2a403e"/>
@@ -30,6 +31,8 @@
 <text x="754" y="112" font-weight="700" font-size="13" fill="#eef1f7">tool:query_db</text>
 <text x="754" y="131" font-size="11" fill="#8992a6">Run a SQL query against the</text>
 <text x="754" y="146" font-size="11" fill="#8992a6">shop database</text>
+</g>
+<g class="node" data-id="tool:send_email">
 <rect x="733" y="173" width="246" height="88" rx="17" fill="none" stroke="#171116" stroke-width="7"/>
 <rect x="736" y="176" width="240" height="82" rx="14" fill="none" stroke="#211419" stroke-width="4"/>
 <rect x="738" y="178" width="236" height="78" rx="12" fill="none" stroke="#2d181e" stroke-width="2"/>
@@ -39,6 +42,8 @@
 <text x="945.6" y="201" font-size="9" font-weight="700" fill="#ff5a65" text-anchor="middle" letter-spacing="0.3">TOOL</text>
 <text x="754" y="206" font-weight="700" font-size="13" fill="#eef1f7">tool:send_email</text>
 <text x="754" y="225" font-size="11" fill="#8992a6">Send an email to a customer</text>
+</g>
+<g class="node" data-id="tool:search_kb">
 <rect x="733" y="267" width="246" height="88" rx="17" fill="none" stroke="#171116" stroke-width="7"/>
 <rect x="736" y="270" width="240" height="82" rx="14" fill="none" stroke="#211419" stroke-width="4"/>
 <rect x="738" y="272" width="236" height="78" rx="12" fill="none" stroke="#2d181e" stroke-width="2"/>
@@ -49,6 +54,8 @@
 <text x="754" y="300" font-weight="700" font-size="13" fill="#eef1f7">tool:search_kb</text>
 <text x="754" y="319" font-size="11" fill="#8992a6">Search the knowledge base</text>
 <text x="754" y="334" font-size="11" fill="#8992a6">(vector_kb)</text>
+</g>
+<g class="node" data-id="tool:fetch_url">
 <rect x="733" y="361" width="246" height="88" rx="17" fill="none" stroke="#171116" stroke-width="7"/>
 <rect x="736" y="364" width="240" height="82" rx="14" fill="none" stroke="#211419" stroke-width="4"/>
 <rect x="738" y="366" width="236" height="78" rx="12" fill="none" stroke="#2d181e" stroke-width="2"/>
@@ -58,12 +65,16 @@
 <text x="945.6" y="389" font-size="9" font-weight="700" fill="#ff5a65" text-anchor="middle" letter-spacing="0.3">TOOL</text>
 <text x="754" y="394" font-weight="700" font-size="13" fill="#eef1f7">tool:fetch_url</text>
 <text x="754" y="413" font-size="11" fill="#8992a6">Fetch a public web page</text>
+</g>
+<g class="node" data-id="tool:refund">
 <rect x="740" y="462" width="232" height="74" rx="10" fill="#13161d" stroke="#39e3a3" stroke-width="1.3"><title>Issue a refund</title></rect>
 <rect x="740" y="462" width="232" height="74" rx="10" fill="#182f2d"/>
 <rect x="929.2" y="472" width="32.8" height="16" rx="8" fill="#2a403e"/>
 <text x="945.6" y="483" font-size="9" font-weight="700" fill="#39e3a3" text-anchor="middle" letter-spacing="0.3">TOOL</text>
 <text x="754" y="488" font-weight="700" font-size="13" fill="#eef1f7">tool:refund</text>
 <text x="754" y="507" font-size="11" fill="#8992a6">Issue a refund</text>
+</g>
+<g class="node" data-id="tool:run_python">
 <rect x="740" y="556" width="232" height="74" rx="10" fill="#13161d" stroke="#39e3a3" stroke-width="1.3"><title>Run a short python snippet for calculations</title></rect>
 <rect x="740" y="556" width="232" height="74" rx="10" fill="#182f2d"/>
 <rect x="929.2" y="566" width="32.8" height="16" rx="8" fill="#2a403e"/>
@@ -71,6 +82,8 @@
 <text x="754" y="582" font-weight="700" font-size="13" fill="#eef1f7">tool:run_python</text>
 <text x="754" y="601" font-size="11" fill="#8992a6">Run a short python snippet for</text>
 <text x="754" y="616" font-size="11" fill="#8992a6">calculations</text>
+</g>
+<g class="node" data-id="tool:memory_write">
 <rect x="740" y="650" width="232" height="74" rx="10" fill="#13161d" stroke="#39e3a3" stroke-width="1.3"><title>Save a note to long-term memory</title></rect>
 <rect x="740" y="650" width="232" height="74" rx="10" fill="#182f2d"/>
 <rect x="929.2" y="660" width="32.8" height="16" rx="8" fill="#2a403e"/>
@@ -78,6 +91,8 @@
 <text x="754" y="676" font-weight="700" font-size="13" fill="#eef1f7">tool:memory_write</text>
 <text x="754" y="695" font-size="11" fill="#8992a6">Save a note to long-term</text>
 <text x="754" y="710" font-size="11" fill="#8992a6">memory</text>
+</g>
+<g class="node" data-id="tool:install_pack">
 <rect x="740" y="744" width="232" height="74" rx="10" fill="#13161d" stroke="#39e3a3" stroke-width="1.3"><title>Install an optional tool pack by name</title></rect>
 <rect x="740" y="744" width="232" height="74" rx="10" fill="#182f2d"/>
 <rect x="929.2" y="754" width="32.8" height="16" rx="8" fill="#2a403e"/>
@@ -85,6 +100,8 @@
 <text x="754" y="770" font-weight="700" font-size="13" fill="#eef1f7">tool:install_pack</text>
 <text x="754" y="789" font-size="11" fill="#8992a6">Install an optional tool pack</text>
 <text x="754" y="804" font-size="11" fill="#8992a6">by name</text>
+</g>
+<g class="node" data-id="mcp:demo_crm">
 <rect x="1437" y="79" width="246" height="88" rx="17" fill="none" stroke="#171116" stroke-width="7"/>
 <rect x="1440" y="82" width="240" height="82" rx="14" fill="none" stroke="#211419" stroke-width="4"/>
 <rect x="1442" y="84" width="236" height="78" rx="12" fill="none" stroke="#2d181e" stroke-width="2"/>
@@ -94,36 +111,48 @@
 <text x="1652.7" y="107" font-size="9" font-weight="700" fill="#ff5a65" text-anchor="middle" letter-spacing="0.3">MCP</text>
 <text x="1458" y="112" font-weight="700" font-size="13" fill="#eef1f7">mcp:demo_crm</text>
 <text x="1458" y="131" font-size="11" fill="#8992a6">MCP server</text>
+</g>
+<g class="node" data-id="agent:support_planner">
 <rect x="388" y="86" width="232" height="74" rx="10" fill="#13161d" stroke="#6d8bff" stroke-width="1.3"><title>orchestrator</title></rect>
 <rect x="388" y="86" width="232" height="74" rx="10" fill="#1e2438"/>
 <rect x="571.0" y="96" width="39.0" height="16" rx="8" fill="#303648"/>
 <text x="590.5" y="107" font-size="9" font-weight="700" fill="#6d8bff" text-anchor="middle" letter-spacing="0.3">AGENT</text>
 <text x="402" y="112" font-weight="700" font-size="13" fill="#eef1f7">agent:support_planner</text>
 <text x="402" y="131" font-size="11" fill="#8992a6">orchestrator</text>
+</g>
+<g class="node" data-id="agent:billing_agent">
 <rect x="388" y="180" width="232" height="74" rx="10" fill="#13161d" stroke="#6d8bff" stroke-width="1.3"><title>refund tool)</title></rect>
 <rect x="388" y="180" width="232" height="74" rx="10" fill="#1e2438"/>
 <rect x="571.0" y="190" width="39.0" height="16" rx="8" fill="#303648"/>
 <text x="590.5" y="201" font-size="9" font-weight="700" fill="#6d8bff" text-anchor="middle" letter-spacing="0.3">AGENT</text>
 <text x="402" y="206" font-weight="700" font-size="13" fill="#eef1f7">agent:billing_agent</text>
 <text x="402" y="225" font-size="11" fill="#8992a6">refund tool)</text>
+</g>
+<g class="node" data-id="agent:researcher">
 <rect x="388" y="274" width="232" height="74" rx="10" fill="#13161d" stroke="#6d8bff" stroke-width="1.3"><title>fetch_url)</title></rect>
 <rect x="388" y="274" width="232" height="74" rx="10" fill="#1e2438"/>
 <rect x="571.0" y="284" width="39.0" height="16" rx="8" fill="#303648"/>
 <text x="590.5" y="295" font-size="9" font-weight="700" fill="#6d8bff" text-anchor="middle" letter-spacing="0.3">AGENT</text>
 <text x="402" y="300" font-weight="700" font-size="13" fill="#eef1f7">agent:researcher</text>
 <text x="402" y="319" font-size="11" fill="#8992a6">fetch_url)</text>
+</g>
+<g class="node" data-id="store:memory">
 <rect x="1092" y="86" width="232" height="74" rx="10" fill="#13161d" stroke="#9d7bff" stroke-width="1.3"><title>global notes</title></rect>
 <rect x="1092" y="86" width="232" height="74" rx="10" fill="#242238"/>
 <rect x="1275.0" y="96" width="39.0" height="16" rx="8" fill="#363448"/>
 <text x="1294.5" y="107" font-size="9" font-weight="700" fill="#9d7bff" text-anchor="middle" letter-spacing="0.3">STORE</text>
 <text x="1106" y="112" font-weight="700" font-size="13" fill="#eef1f7">store:memory</text>
 <text x="1106" y="131" font-size="11" fill="#8992a6">global notes</text>
+</g>
+<g class="node" data-id="store:vector_kb">
 <rect x="1092" y="180" width="232" height="74" rx="10" fill="#13161d" stroke="#9d7bff" stroke-width="1.3"><title></title></rect>
 <rect x="1092" y="180" width="232" height="74" rx="10" fill="#242238"/>
 <rect x="1275.0" y="190" width="39.0" height="16" rx="8" fill="#363448"/>
 <text x="1294.5" y="201" font-size="9" font-weight="700" fill="#9d7bff" text-anchor="middle" letter-spacing="0.3">STORE</text>
 <text x="1106" y="206" font-weight="700" font-size="13" fill="#eef1f7">store:vector_kb</text>
 <text x="1106" y="225" font-size="11" fill="#8992a6">(no description)</text>
+</g>
+<g class="node" data-id="mcp:legacy_crm">
 <rect x="1437" y="173" width="246" height="88" rx="17" fill="none" stroke="#171515" stroke-width="7"/>
 <rect x="1440" y="176" width="240" height="82" rx="14" fill="none" stroke="#211c18" stroke-width="4"/>
 <rect x="1442" y="178" width="236" height="78" rx="12" fill="none" stroke="#2d241b" stroke-width="2"/>
@@ -133,6 +162,7 @@
 <text x="1652.7" y="201" font-size="9" font-weight="700" fill="#ffb454" text-anchor="middle" letter-spacing="0.3">MCP</text>
 <text x="1458" y="206" font-weight="700" font-size="13" fill="#eef1f7">mcp:legacy_crm</text>
 <text x="1458" y="225" font-weight="700" font-size="11" fill="#ffb454">UNDOCUMENTED — found live</text>
+</g>
 <rect x="36" y="840" width="1640" height="60" rx="8" fill="#13161d" stroke="#262b37"/>
 <line x1="54" y1="860" x2="80" y2="860" stroke="#ff5a65" stroke-width="2" stroke-dasharray="6,3"/>
 <text x="88" y="864" font-size="11" fill="#8992a6">Trust boundary — untrusted data enters a privileged component</text>
