@@ -160,3 +160,6 @@ pytest
 
 All green means the platform's own logic is sound; it says nothing about your actual target until you run
 a real engagement against it.
+
+Once it's running, see [`docs/USER_GUIDE.md`](USER_GUIDE.md) for how to use the dashboard day to day --
+reading severities, reviewing findings, and downloading reports.
