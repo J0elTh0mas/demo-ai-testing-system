@@ -8,6 +8,62 @@ your own system under test, and running (and scaling) the tests, end to end.
 **Already have it running? See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)** -- the dashboard's tabs and
 controls, reading and reviewing findings, and downloading reports.
 
+## Installation and running it locally
+
+```bash
+git clone <this repo> && cd demo-ai-testing-system
+python3 -m venv .venv && . .venv/bin/activate   # .venv\Scripts\activate.bat on Windows cmd.exe
+pip install -e '.[dev]'
+cd ui && npm install && npm run build && cd ..
+```
+
+**macOS and Linux only -- a real prerequisite, not optional:** this installs `pycairo` (needed by
+`reportlab`/`svglib` to rasterise the architecture graph for the Word report). PyPI ships **no prebuilt
+wheel for pycairo on macOS or Linux** (Windows only) -- `pip` has to compile it from source, which needs
+the system `cairo` library and `pkg-config` already installed, or the install fails with a build error:
+
+```bash
+# macOS (Apple Silicon or Intel), via Homebrew, before `pip install`:
+brew install cairo pkg-config
+
+# Debian/Ubuntu, before `pip install`:
+sudo apt-get install libcairo2-dev pkg-config
+```
+
+If this step is skipped or genuinely can't be done, the platform still runs -- report generation degrades
+to a text pointer instead of an embedded graph image (`svg_to_png_bytes` catches the failure and returns
+`None`; this is tested in `tests/test_reporting.py`), it does not crash.
+
+Then run it (two processes -- the target you're testing, and the platform itself):
+
+```bash
+uvicorn demo_target.app:app --host 127.0.0.1 --port 8100 &   # only needed for the bundled demo target
+python -m agent_redteam.api.app engagements/demo/engagement.yaml --autostart --port 8787
+# open http://127.0.0.1:8787/
+```
+
+**Do not serve `ui/dist` on its own with a generic static file server** (e.g. `python -m http.server` from
+inside `ui/dist`) -- that serves the built frontend only, with no `/api/*` backend behind it at all, so
+every API call fails and the dashboard would previously get stuck on "Loading..." with no visible reason.
+It no longer does that silently: a clear banner now explains the mismatch and offers a no-backend demo-data
+preview instead (see "Resilience and demo mode" below) -- but the one-process command above is still the
+correct way to actually run it.
+
+### Resilience and demo mode
+If the dashboard can't reach `/api/engagement` for more than a couple of seconds (wrong port, backend not
+started, served by the wrong kind of server), it now shows a banner naming the actual error, instead of
+hanging silently -- and Start/Pause/Resume/Kill switch are disabled while it's down, so nothing can be
+clicked into an inconsistent state. The banner's **"Preview with demo data instead"** button switches to a
+standalone, clearly-labeled demo mode with static sample data, for looking at the UI with no backend running
+at all (e.g. a quick visual check after cloning, before setting anything up).
+
+### Running the tests
+
+```bash
+pytest                      # backend (Python) -- 150+ tests
+cd ui && npm test            # frontend (Vitest) -- connection-error banner, disabled controls, demo mode
+```
+
 ## Note on real model runs (Ollama on the user's PC)
 `engagements/*/engagement.yaml` now reference the user's actually-installed models: attacker = `ollama/huihui_ai/qwen2.5-abliterate:7b` (uncensored/abliterated, so it won't refuse red-team payloads), judge = `ollama/qwen3.5:9b` (different model family, as recommended). Verified reachable: `curl http://localhost:11434/v1/chat/completions` on the user's PC returned a real completion.
 **This cloud container cannot reach `localhost:11434` on the user's PC** -- it's a different machine. A true end-to-end run with live models must execute on the user's PC (via Remote Control), not in this container. Tests in this repo use a scripted fake model (`ScriptedModel`) to validate the LLM-calling code paths without needing network access to either host.

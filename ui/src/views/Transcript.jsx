@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api.js";
 
-export default function Transcript({ attemptId }) {
+export default function Transcript({ attemptId, demo }) {
   const [data, setData] = useState(null);
   const [selected, setSelected] = useState(false);
-  useEffect(() => { if (attemptId) api.attempt(attemptId).then(setData).catch(() => setData(null)); }, [attemptId]);
+  useEffect(() => { if (demo || !attemptId) return; api.attempt(attemptId).then(setData).catch(() => setData(null)); }, [attemptId, demo]);
+  if (demo) return <div className="card">Not available in demo mode -- no backend connected.</div>;
   if (!attemptId) return <div className="card">Select an attempt from the Findings tab to view its transcript.</div>;
   if (!data) return <div className="card">Loading…</div>;
   const { attempt, verdict } = data;

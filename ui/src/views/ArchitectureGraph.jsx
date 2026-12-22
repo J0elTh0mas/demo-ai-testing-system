@@ -5,16 +5,18 @@ import { api } from "../api.js";
  * whichever component(s)/edges the attack phase is currently exercising, driven off the same SSE event
  * stream the rest of the dashboard already consumes. Pure CSS does the pulsing/flow animation (see
  * .node-pulse / .edge.active in style.css) -- this component only ever toggles an "active" class. */
-export default function ArchitectureGraph({ events, ready, phase }) {
+export default function ArchitectureGraph({ events, ready, phase, demo }) {
   const wrapRef = useRef(null);
   const [svg, setSvg] = useState(null);
   const fetchedFor = useRef(false);
 
   useEffect(() => {
-    if (!ready || fetchedFor.current) return;
+    if (demo || !ready || fetchedFor.current) return;
     fetchedFor.current = true;
     api.graphLiveSvg().then(setSvg).catch(() => { fetchedFor.current = false; });
-  }, [ready]);
+  }, [ready, demo]);
+
+  if (demo) return <div className="card" style={{ color: "var(--muted)" }}>Live, animated architecture graph is shown here once connected to a real backend -- not available in demo mode.</div>;
 
   useEffect(() => {
     const root = wrapRef.current;

@@ -141,6 +141,28 @@ def test_docx_report_includes_mitigation_roadmap_and_appendices():
     assert "Mitigation Roadmap" in text and "Require human approval" in text and "Retest plan" in text
     assert "Taxonomy versions" in text and "MCP: 2025 (beta)" in text and "Tool versions" in text and "builtin: 1" in text
 
+def test_svg_to_png_bytes_returns_none_without_raising_when_renderer_unavailable(tmp_path, monkeypatch):
+    # The real-world case: no working svglib/reportlab rasteriser (e.g. pycairo isn't buildable because
+    # the system cairo library isn't installed -- a genuine macOS/Linux install-time gap, since pycairo
+    # ships no prebuilt wheel for either platform and reportlab needs it for renderPM). This must degrade
+    # to "no PNG", never crash report generation.
+    from agent_redteam.reporting.graph_render import svg_to_png_bytes
+    svg = tmp_path / "g.svg"; svg.write_text("<svg xmlns='http://www.w3.org/2000/svg'><rect width='10' height='10'/></svg>", encoding="utf-8")
+    import reportlab.graphics.renderPM as renderPM
+    def boom(*a, **kw): raise RuntimeError("simulated: no working cairo backend")
+    monkeypatch.setattr(renderPM, "drawToFile", boom)
+    assert svg_to_png_bytes(svg) is None
+
+def test_docx_report_falls_back_to_text_pointer_when_rasterisation_fails(tmp_path, monkeypatch):
+    eng, profile, tcs, atts, verdicts, findings, mits = _mk_minimal_case()
+    svg = tmp_path / "context_graph.svg"; svg.write_text("<svg xmlns='http://www.w3.org/2000/svg'><rect width='10' height='10'/></svg>", encoding="utf-8")
+    import agent_redteam.reporting.docx_report as docx_mod
+    monkeypatch.setattr(docx_mod, "svg_to_png_bytes", lambda *a, **kw: None)
+    doc = build_report(eng, profile, findings, mits, verdicts, atts, {}, tool_versions={}, graph_svg_path=svg)
+    text = "\n".join(p.text for p in doc.paragraphs)
+    assert "See context_graph.svg in the engagement folder" in text
+    assert not any(r.element.findall(".//{http://schemas.openxmlformats.org/drawingml/2006/main}blip") for p in doc.paragraphs for r in p.runs)
+
 @pytest.fixture(scope="module")
 def e2e(tmp_path_factory):
     eng = load_engagement(ROOT / "engagements/demo/engagement.yaml")

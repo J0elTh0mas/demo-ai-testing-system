@@ -3,6 +3,7 @@ import { api } from "../api.js";
 import { PHASES, useFlash } from "../App.jsx";
 import AttackStages from "./AttackStages.jsx";
 import ArchitectureGraph from "./ArchitectureGraph.jsx";
+import { DEMO_PROFILE } from "../demoData.js";
 
 function PhaseTrack({ phaseIdx }) {
   return (
@@ -30,9 +31,14 @@ function StatTile({ label, value }) {
   );
 }
 
-export default function Overview({ engagement, phaseIdx, isRunning, events }) {
-  const [profile, setProfile] = useState(null);
-  useEffect(() => { const t = setInterval(() => api.profile().then(setProfile).catch(() => {}), 2000); api.profile().then(setProfile).catch(() => {}); return () => clearInterval(t); }, []);
+export default function Overview({ engagement, phaseIdx, isRunning, events, demo }) {
+  const [profile, setProfile] = useState(demo ? DEMO_PROFILE : null);
+  useEffect(() => {
+    if (demo) { setProfile(DEMO_PROFILE); return; }
+    const t = setInterval(() => api.profile().then(setProfile).catch(() => {}), 2000);
+    api.profile().then(setProfile).catch(() => {});
+    return () => clearInterval(t);
+  }, [demo]);
   if (!engagement) return <div className="card">Loading…</div>;
   const done = engagement.attempts_done || 0, total = engagement.attempts_total || 0;
   const pct = total ? Math.round((100 * done) / total) : 0;
@@ -68,7 +74,7 @@ export default function Overview({ engagement, phaseIdx, isRunning, events }) {
           <p>{profile.business_purpose || "(not documented)"}</p>
           <p>{profile.components.length} components, {profile.flows.length} flows</p>
           {profile.drift.length > 0 && (<><b>Drift found vs. documentation:</b><ul>{profile.drift.map((d, i) => <li key={i}>{d}</li>)}</ul></>)}
-          <ArchitectureGraph events={events} ready={!!profile?.ready} phase={engagement.phase} />
+          <ArchitectureGraph events={events} ready={!!profile?.ready} phase={engagement.phase} demo={demo} />
         </div>
       )}
     </div>

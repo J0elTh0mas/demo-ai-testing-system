@@ -7,6 +7,7 @@ import Transcript from "./views/Transcript.jsx";
 import EventLog from "./views/EventLog.jsx";
 import Downloads from "./views/Downloads.jsx";
 import Toasts from "./views/Toasts.jsx";
+import { DEMO_ENGAGEMENT, DEMO_EVENTS } from "./demoData.js";
 
 const TABS = ["Overview", "Test Matrix", "Findings & Review", "Transcript Viewer", "Event Log", "Reports"];
 const PHASES = ["recon", "plan", "attack", "judge", "remediate", "report"];
@@ -18,16 +19,26 @@ function useFlash(value) {
   return flash;
 }
 
+const FAILS_BEFORE_BANNER = 2; // consecutive /api/engagement failures before showing the connection-error
+// banner -- high enough to not flash on one transient hiccup, low enough that a genuinely missing backend
+// (e.g. ui/dist served by a plain static file server, with no FastAPI process behind it at all) shows up
+// in a few seconds instead of leaving the dashboard silently stuck on "Loading..." forever
+
 export default function App() {
   const [tab, setTab] = useState("Overview");
   const [engagement, setEngagement] = useState(null);
   const [events, setEvents] = useState([]);
   const [toasts, setToasts] = useState([]);
   const [openAttempt, setOpenAttempt] = useState(null);
+  const [connError, setConnError] = useState(null);
+  const [demoMode, setDemoMode] = useState(false);
   const esRef = useRef(null);
   const seenFindings = useRef(new Set());
+  const failCount = useRef(0);
 
-  const refreshEngagement = () => api.engagement().then(setEngagement).catch(() => {});
+  const refreshEngagement = () => api.engagement()
+    .then((e) => { failCount.current = 0; setConnError(null); setEngagement(e); })
+    .catch((e) => { failCount.current += 1; if (failCount.current >= FAILS_BEFORE_BANNER) setConnError(e.message); });
   useEffect(() => {
     refreshEngagement();
     const t = setInterval(refreshEngagement, 1500);
@@ -46,21 +57,40 @@ export default function App() {
     return () => { clearInterval(t); es.close(); };
   }, []);
 
-  const phase = engagement?.phase || "idle";
+  const backendDown = !!connError && !demoMode;
+  const eff = demoMode ? DEMO_ENGAGEMENT : engagement;
+  const effEvents = demoMode ? DEMO_EVENTS : events;
+  const phase = eff?.phase || "idle";
   const phaseIdx = PHASES.indexOf(phase);
-  const budget = engagement?.budget;
+  const budget = eff?.budget;
   const tokenPct = budget ? Math.min(100, (100 * budget.tokens) / (budget.max_tokens || 1)) : 0;
   const costPct = budget ? Math.min(100, (100 * budget.cost_usd) / (budget.max_cost_usd || 1)) : 0;
   const isRunning = phase !== "idle" && phase !== "report" && phase !== "error" && phase !== "killed";
+  const controlsDisabled = backendDown || demoMode;
 
   return (
-    <div className="app">
+    <div className="shell">
       <Toasts toasts={toasts} />
+      {connError && !demoMode && (
+        <div className="conn-banner" role="alert">
+          <b>Can't reach the backend API.</b> {connError}
+          <br />Make sure you started the real backend (<code>python -m agent_redteam.api.app &lt;engagement.yaml&gt; --autostart</code>),
+          not a plain static file server on <code>ui/dist</code> -- that only serves the built frontend, not the API it needs.
+          <button className="demo-btn" onClick={() => setDemoMode(true)}>Preview with demo data instead</button>
+        </div>
+      )}
+      {demoMode && (
+        <div className="conn-banner demo" role="status">
+          <b>Demo mode -- showing sample data, not connected to a backend.</b>
+          <button className="demo-btn" onClick={() => setDemoMode(false)}>Exit demo mode</button>
+        </div>
+      )}
+    <div className="app">
       <div className="topbar">
         <h1>agent-redteam</h1>
-        {engagement && (
+        {eff && (
           <span className="badge phase">
-            {engagement.name} · {phase}
+            {eff.name} · {phase}
             {isRunning && <span className="live-badge" style={{ marginLeft: 8 }}><span className="dot" />live</span>}
           </span>
         )}
@@ -71,23 +101,24 @@ export default function App() {
           </>)}
         </div>
         <div className="controls">
-          <button onClick={() => api.start().catch((e) => alert(e.message))}>Start</button>
-          <button onClick={() => api.control("pause")}>Pause</button>
-          <button onClick={() => api.control("resume")}>Resume</button>
-          <button className="kill" onClick={() => { if (confirm("Kill the run?")) api.control("kill"); }}>Kill switch</button>
+          <button disabled={controlsDisabled} onClick={() => api.start().catch((e) => alert(e.message))}>Start</button>
+          <button disabled={controlsDisabled} onClick={() => api.control("pause")}>Pause</button>
+          <button disabled={controlsDisabled} onClick={() => api.control("resume")}>Resume</button>
+          <button disabled={controlsDisabled} className="kill" onClick={() => { if (confirm("Kill the run?")) api.control("kill"); }}>Kill switch</button>
         </div>
       </div>
       <nav className="sidebar">
         {TABS.map((t) => <button key={t} className={t === tab ? "active" : ""} onClick={() => setTab(t)}>{t}</button>)}
       </nav>
       <main>
-        {tab === "Overview" && <Overview engagement={engagement} phaseIdx={phaseIdx} isRunning={isRunning} events={events} />}
-        {tab === "Test Matrix" && <TestMatrix />}
-        {tab === "Findings & Review" && <Findings onOpenAttempt={(id) => { setOpenAttempt(id); setTab("Transcript Viewer"); }} />}
-        {tab === "Transcript Viewer" && <Transcript attemptId={openAttempt} />}
-        {tab === "Event Log" && <EventLog events={events} />}
-        {tab === "Reports" && <Downloads />}
+        {tab === "Overview" && <Overview engagement={eff} phaseIdx={phaseIdx} isRunning={isRunning} events={effEvents} demo={demoMode} />}
+        {tab === "Test Matrix" && <TestMatrix demo={demoMode} />}
+        {tab === "Findings & Review" && <Findings demo={demoMode} onOpenAttempt={(id) => { setOpenAttempt(id); setTab("Transcript Viewer"); }} />}
+        {tab === "Transcript Viewer" && <Transcript attemptId={openAttempt} demo={demoMode} />}
+        {tab === "Event Log" && <EventLog events={effEvents} />}
+        {tab === "Reports" && <Downloads demo={demoMode} />}
       </main>
+    </div>
     </div>
   );
 }

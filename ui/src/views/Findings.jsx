@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from "react";
 const SEV_ORDER = ["Critical", "High", "Medium", "Low"];
 import { api } from "../api.js";
+import { DEMO_FINDINGS } from "../demoData.js";
 
-export default function Findings({ onOpenAttempt }) {
-  const [findings, setFindings] = useState([]);
+export default function Findings({ onOpenAttempt, demo }) {
+  const [findings, setFindings] = useState(demo ? DEMO_FINDINGS : []);
   const [open, setOpen] = useState(null);
-  useEffect(() => { const t = setInterval(load, 2000); load(); return () => clearInterval(t); }, []);
+  useEffect(() => { if (demo) { setFindings(DEMO_FINDINGS); return; } const t = setInterval(load, 2000); load(); return () => clearInterval(t); }, [demo]);
   function load() { api.findings().then((f) => setFindings(f.sort((a, b) => SEV_ORDER.indexOf(a.severity) - SEV_ORDER.indexOf(b.severity)))); }
   function decide(id, decision, new_severity) {
+    if (demo) { alert("Review actions are disabled in demo mode -- no backend connected to save the decision to."); return; }
     const reviewer = prompt("Reviewer name?"); if (!reviewer) return;
     const comment = prompt("Comment (optional)") || "";
     api.review(id, { decision, reviewer, comment, new_severity }).then(load).catch((e) => alert(e.message));
